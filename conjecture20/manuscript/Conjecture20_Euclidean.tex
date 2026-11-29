@@ -1,0 +1,149 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\spec}{\operatorname{spec}}
+\title{The nearest graph to $K_{n,n,n}$ in squared Euclidean spectral distance}
+\author{codebydaksh\\ \small\url{https://github.com/codebydaksh}\\ \small Code and certificates: \url{https://github.com/codebydaksh/tripartite-spectral-distance}\thanks{Prepared with AI assistance (ChatGPT, OpenAI; Claude, Anthropic); the author takes responsibility for all claims. Not peer reviewed; not formalised in a proof assistant.}}
+\date{Revision 5, 24 November 2026 (rev.\ 1 corrected Lemmas 2.3, 2.4, 4.1; rev.\ 2 added author attribution; rev.\ 3 corrects the stated scope of the computations; rev.\ 4 changed licensing only; rev.\ 5 adds the repository link. Mathematics unchanged since rev.\ 1.) Distribution rev8.}
+\hypersetup{pdfauthor={codebydaksh},pdftitle={The nearest graph to K_{n,n,n} in squared Euclidean spectral distance},pdfsubject={https://github.com/codebydaksh/tripartite-spectral-distance},pdfkeywords={arXiv:2610.18636, cospectrality, complete tripartite graph, spectral distance}}
+\begin{document}\maketitle
+\begin{abstract}
+For $n\ge3$ let $H_n=(n-1)K_1\vee(K_1\cup K_{n,n})$. We prove that among all graphs on $3n$ vertices not isomorphic to $K_{n,n,n}$, the graph $H_n$ is the unique minimiser of the squared Euclidean distance between ordered adjacency spectra, and that the minimum tends to $1/2$. This settles the case $p=2$ of Conjecture~20 of Jovanovi\'c, Sedlar and \v{S}krekovski. The proof splits by adjacency rank; it uses a companion result for rank at least six (Problem~21 of the same paper), interlacing, a spectral Tur\'an inequality of Nikiforov, a perturbation argument, and exact integer/rational computation. The case $p=1$ is not treated.
+\end{abstract}
+
+\section{Introduction and statement}
+For graphs $G,H$ on $N$ vertices with ordered adjacency eigenvalues $\lambda_1\ge\dots\ge\lambda_N$, the squared Euclidean spectral distance is $\sigma^{(2)}(G,H)=\sum_i(\lambda_i(G)-\lambda_i(H))^2$ \cite{JSS}. Abdollahi and Zakeri \cite{AZ} conjectured that $K_{n-1,n,n+1}$ is nearest to $K_{n,n,n}$; this was disproved in \cite{JSS} with the graph $H_n$, and \cite[Conjecture~20]{JSS} asserts that $H_n$ is the unique nearest graph for $p\in\{1,2\}$, with limits $1$ and $1/2$. Write $N=3n$ and $\sigma(G)=\sigma^{(2)}(K_{n,n,n},G)$.
+
+\begin{theorem}\label{main}
+Let $n\ge3$ and let $G$ be a graph on $3n$ vertices with $G\not\cong K_{n,n,n}$ and $G\not\cong H_n$. Then
+\[\sigma(G)\ \ge\ 0.5959\ >\ 0.5748\ >\ \sigma(H_n).\]
+Moreover $2(\tfrac12-\tfrac1n)^2\le\sigma(H_n)\le(\tfrac12+\tfrac1n)^2+\tfrac14+\tfrac4{n^2}$ for $n\ge20$, so $\min_{G\not\cong K_{n,n,n}}\sigma(G)=\sigma(H_n)\to\tfrac12$.
+\end{theorem}
+
+\paragraph{Dependence on Problem 21.} The case $\rk A(G)\ge6$ uses the companion theorem \cite{P21}: \emph{if $\rk A(G)\ge6$ and $N\ge6$ then $\sum_{i=2}^{N-2}\lambda_i(G)^2\ge\beta=8-\tfrac12(\sqrt5+\sqrt{93+32\sqrt3})\approx0.79046$}. Everything else in this paper is independent of \cite{P21}.
+
+\paragraph{Exact computation.} Several finite statements below are verified by computer in exact integer or rational arithmetic only (Sturm sequences, Sylvester inertia, exact polynomial identities); they are labelled \emph{[exact computation]} and the accompanying archive contains the programs and outputs. The scope of the additional, independently written checks is stated precisely in Section~7.
+
+\section{Preliminaries}
+Throughout, every graph $G$ to which $\sigma$ is applied has exactly $N=3n$ vertices, isolated vertices included. Since $\spec K_{n,n,n}=\{2n,0^{(3n-3)},(-n)^{(2)}\}$,
+\begin{equation}\label{sig}
+\sigma(G)=(\lambda_1-2n)^2+S(G)+(\lambda_{N-1}+n)^2+(\lambda_N+n)^2,\qquad S(G)=\sum_{i=2}^{N-2}\lambda_i^2 .
+\end{equation}
+
+\begin{lemma}[two-sided interlacing]\label{L:int}
+Let $F$ be an induced subgraph of $G$ on $k\ge3$ vertices with eigenvalues $\theta_1\ge\dots\ge\theta_k$, and $N\ge2k-1$. Then $S(G)\ge L(F):=\sum_{j=2}^k(\theta_j)_+^2+\sum_{j=2}^{k-2}(\theta_j)_-^2$. If $k=5$ and $N\ge7$ then $S(G)\ge\theta_2^2+\theta_3^2$.
+\end{lemma}
+\begin{proof}
+By Cauchy interlacing \cite{BH}, $\lambda_j(G)\ge\theta_j\ge\lambda_{j+N-k}(G)$. For $2\le j\le k$ with $\theta_j>0$ we get $\lambda_j^2\ge\theta_j^2$; for $2\le j\le k-2$ with $\theta_j<0$ we get $\lambda_{j+N-k}^2\ge\theta_j^2$. The indices used lie in $[2,k]$ and $[N-k+2,N-2]$, which are disjoint subsets of $[2,N-2]$ when $N\ge2k-1$; each index is used at most once. For $k=5$ only $j\in\{2,3\}$ are used and $\{2,3\}\cap\{N-3,N-2\}=\emptyset$ iff $N\ge7$.
+\end{proof}
+
+\begin{lemma}\label{L:bip} If $G$ is a bipartite graph on $3n$ vertices then $\sigma(G)\ge n^2/2$.\end{lemma}
+\begin{proof} $\lambda_N=-\lambda_1$, so $\sigma\ge(\lambda_1-2n)^2+(n-\lambda_1)^2\ge n^2/2$.\end{proof}
+
+\begin{lemma}[density]\label{L:dens}
+Let $G$ be a graph on $3n$ vertices with $\omega(G)\le p$ ($p\ge2$) and $\sigma(G)<3/5$. Then $\lambda_1>2n-\sqrt{3/5}$ and $m(G)>\frac{p}{2(p-1)}(2n-c)^2$ for every $c$ with $\sqrt{3/5}\le c\le2n$; in particular for $p=3$, $m(G)>3n^2-2.3238\,n+0.45$.
+\end{lemma}
+\begin{proof} By \eqref{sig}, $(\lambda_1-2n)^2<3/5$. Nikiforov \cite{Nik} proved that a $K_{p+1}$-free graph satisfies $\lambda_1^2\le2(1-1/p)m$ (no connectivity assumption). Hence $m\ge\frac{p}{2(p-1)}\lambda_1^2>\frac{p}{2(p-1)}(2n-\sqrt{3/5})^2\ge\frac{p}{2(p-1)}(2n-c)^2$, the last step because $0\le2n-c\le2n-\sqrt{3/5}$. (The restriction $c\le2n$ is necessary: for $G=H_3$, $m=23$ but $\tfrac34(6-100)^2=6627$.) With $c=0.7746$ and $p=3$: $\tfrac34(2n-0.7746)^2=3n^2-2.3238n+0.450003\ldots$\end{proof}
+
+\begin{lemma}\label{L:tri}
+Let $G=R(w)\cup tK_1$ (blow-up, defined below; $t\ge0$) be a graph on exactly $3n$ vertices, where $R$ has exactly one triangle and deleting any one triangle vertex of $R$ leaves a bipartite graph, and suppose a triangle class has $c$ vertices. Then $m\le3nc+\tfrac94n^2$. If moreover $\sigma(G)<3/5$, then $c\le2$ forces $n\le11$ and $c\le4$ forces $n\le19$.
+\end{lemma}
+\begin{proof} At most $c(3n-c)\le3nc$ edges meet the class; the rest, isolated vertices included, is bipartite on at most $3n$ vertices. Combining with Lemma~\ref{L:dens} (with $p=3$, $c=0.7746\le2n$): $0.75n^2-(2.3238+3c)n+0.45\le0$, which fails for $n\ge12$ ($c=2$) and $n\ge20$ ($c=4$) [exact computation; both thresholds are sharp].\end{proof}
+
+\paragraph{Blow-ups and reduced graphs.} For a graph $R$ on $[k]$ with adjacency $B$ and $w\in\mathbb Z_{\ge1}^k$, the blow-up $R(w)$ replaces vertex $i$ by an independent set of size $w_i$, classes $i\ne j$ being completely joined iff $ij\in E(R)$. A graph is \emph{reduced} if its adjacency matrix has pairwise distinct, nonzero rows.
+
+\begin{lemma}\label{L:blow}
+(a) Every graph $G$ equals $R(w)\cup tK_1$ for a reduced $R$, unique up to isomorphism, with $\rk A(G)=\rk B$.
+(b) The nonzero eigenvalues of $R(w)\cup tK_1$ are those of $D^{1/2}BD^{1/2}$, $D=\operatorname{diag}(w)$, and $\omega(R(w))=\omega(R)$.
+(c) If $R(w)$ has all $w_i\ge w'_i\ge1$ then $R(w')$ is an induced subgraph of $R(w)$.
+\end{lemma}
+\begin{proof} (a) Delete isolated vertices and identify vertices with equal rows (such vertices are non-adjacent, as $A_{uu}=0$). With $P$ the $N\times k$ class-incidence matrix, $A=PBP^{T}$ and $P$ has full column rank, so $\rk A=\rk B$; $R$ has distinct nonzero rows by construction. (b) $A=PBP^T$ and $P^TP=D$. (c) is clear.\end{proof}
+
+\begin{proposition}[reduced graphs of rank 4]\label{P:class}
+The reduced graphs of rank $4$ are exactly: $2K_2$, $P_4$, the paw, $K_4$, $P_5$, the bull, the house, a $6$-vertex graph with one triangle (graph6 \texttt{EKLW}), and the triangular prism. (Eight are connected, in agreement with \cite{CHY4}.)
+\end{proposition}
+\begin{proof}
+Let $R$ be reduced of rank $r$ and $C$ with $F=A[C,C]$ nonsingular, $|C|=r$ (a symmetric matrix of rank $r$ has a nonsingular $r\times r$ principal submatrix). Then $A=A[:,C]F^{-1}A[C,:]$, so each row is determined by its restriction $a_i=A[i,C]$; hence the $a_i$ are distinct and nonzero.
+\emph{First argument.} $R$ is $F$ together with a set of vectors $a\in\{0,1\}^r\setminus\{0\}$, distinct from the columns of $F$, with $a^TF^{-1}a=0$ and $a^TF^{-1}b\in\{0,1\}$ pairwise; conversely every such set yields a reduced graph of rank $r$. Enumerating all nonsingular $F$ and all compatible sets gives the list [exact computation].
+\emph{Second, independent argument.} For any $U\supseteq C$, $R[U]$ has rank $r$ and its rows contain the distinct nonzero $a_i$, so $R[U]$ is reduced. Hence if a reduced rank-4 graph on $\ge7$ vertices existed, one on exactly $7$ vertices would. The list of all graphs on $\le7$ vertices contains no reduced rank-4 graph of order $7$, and its reduced rank-4 graphs are exactly the nine above [exact computation].
+\end{proof}
+Similarly the reduced graphs of rank $\le3$ are $K_2$ (rank 2) and $K_3$ (rank 3); rank $1$ does not occur.
+
+\section{Ranks other than four}
+\begin{proposition}\label{P:56} If $\rk A(G)\ge6$ then $\sigma(G)\ge\beta>0.7904$. If $\rk A(G)=5$ then $\sigma(G)\ge0.59596$.\end{proposition}
+\begin{proof} Rank $\ge6$: \cite{P21} and $\sigma\ge S$. Rank $5$: $A$ has a nonsingular $5\times5$ principal submatrix, i.e.\ an induced nonsingular $5$-vertex subgraph $F$; over all $268$ labelled nonsingular graphs on five vertices, $\theta_2^2+\theta_3^2\ge0.5959633$ [exact computation], and Lemma~\ref{L:int} applies as $N\ge9$.\end{proof}
+
+\begin{proposition}\label{P:3}
+If $G=K_{a,b,c}\cup tK_1\not\cong K_{n,n,n}$ ($a,b,c\ge1$) then $\sigma(G)\ge3/5$; if $\rk A(G)\le2$ then $\sigma(G)\ge\tfrac32n^2$.
+\end{proposition}
+\begin{proof}
+Rank $\le2$: $G$ is empty ($\sigma=6n^2$) or $K_{a,b}\cup tK_1$ with eigenvalues $\pm s$, $s=\sqrt{ab}\le\tfrac32n$, and $\sigma=(s-2n)^2+n^2+(n-s)^2\ge\tfrac32n^2$.
+Rank 3: with $\alpha=ab+bc+ca$, $\gamma=2abc$, the nonzero eigenvalues are the roots $\lambda_1>0>\mu_1\ge\mu_2$ of $\phi(x)=x^3-\alpha x-\gamma$, and $\sigma=6n^2+2\alpha-6n\lambda_1$. So $\sigma\ge\kappa:=3/5$ iff $\lambda_1\le L:=(6n^2+2\alpha-\kappa)/(6n)$, which (as $\phi<0$ on $(0,\lambda_1)$) follows from $\phi(L)\ge0$. Put $\rho=\alpha/(3n^2)\in[0,1]$, $L_0=n(1+\rho)$, $\varepsilon=\kappa/(6n)$. Then $\phi(L_0)=n^3(1+\rho^3)-2abc$ and $\phi(L)\ge\phi(L_0)-\tfrac{\kappa n}2(1+\rho+\rho^2)\ge\phi(L_0)-0.9n$. With $\mu=(a+b+c)/(3n)\le1$, $V=\sum(a_i-\bar a)^2$, $v=V/(6n^2)$: $\rho=\mu^2-v$ and $abc/n^3=\mu^3-3\mu v+e$, $|e|\le2v^{3/2}$, so $\phi(L_0)/n^3\ge H_0(\mu,v):=1+(\mu^2-v)^3-2\mu^3+6\mu v-4v^{3/2}$. One checks $\partial_vH_0=3(\mu-w)[2-(\mu-w)(\mu+w)^2]\ge0$ ($w=\sqrt v$, $(\mu-w)(\mu+w)^2\le32/27$) and $\partial_\mu H_0=6\rho(\mu\rho-1)\le0$. If $a+b+c<3n$ then $\mu\le1-\frac1{3n}$ and $n^2H_0\ge(1-\frac1{3n}+\frac1{27n^2})^2$; if $a+b+c=3n$ then $V\ge2$ and $n^2H_0\ge1-\frac{4}{3\sqrt3n}+\frac1{3n^2}-\frac1{27n^4}$. Both exceed $0.9$ for $n\ge8$, giving $\phi(L)\ge0$. For $3\le n\le12$ the inequality $\phi(L)\ge0$ was checked for all triples [exact computation]; this overlaps the analytic range $n\ge8$.
+\end{proof}
+
+\section{Rank four}
+\begin{lemma}[$K_4$]\label{L:K4} Every graph $K_{w_1,w_2,w_3,w_4}\cup tK_1$ on $3n$ vertices has $\sigma\ge1$.\end{lemma}
+\begin{proof} An eigenvalue $\lambda\notin\{-w_i\}$ satisfies $\sum_iw_i/(\lambda+w_i)=1$; for $\lambda\in(-\min w_i,0)$ every summand exceeds $1$. Hence every negative eigenvalue is $\le-1$. There is exactly one positive eigenvalue, so $\lambda_{N-2}$ is the largest negative one and $\sigma\ge\lambda_{N-2}^2\ge1$.\end{proof}
+
+\begin{lemma}[local obstructions; exact computation]\label{L:loc}
+$L(R(w))\ge3/5$ (Lemma~\ref{L:int}) holds for: $R\in\{K_4$, \texttt{EKLW}, prism$\}$ and all $w\in\{1,2,3\}^{V(R)}$; $R\in\{\text{bull},\text{house}\}$ with triangle classes $3$ and other classes in $\{1,2,3\}$; $R=$ paw with triangle classes $5$ and pendant class in $\{2,3,4,5\}$. The minima are $1,1,1,0.6261,0.7547,0.6234$, and $|R(w)|\le20$.
+\end{lemma}
+
+\begin{proposition}\label{P:red}
+Let $n\ge20$, $\rk A(G)=4$ and $\sigma(G)<3/5$. Then $G=R(w)\cup tK_1$ with $R$ the paw, pendant class of size $1$ and triangle classes of size $\ge5$.
+\end{proposition}
+\begin{proof} By Proposition~\ref{P:class} and Lemma~\ref{L:blow}. Bipartite $R$: Lemma~\ref{L:bip}. $K_4$: Lemma~\ref{L:K4}. For $\texttt{EKLW}$, prism: capping all classes at $3$ gives an induced $R(w')$ (Lemma~\ref{L:blow}(c)) with $|R(w')|\le18$ and $N\ge60\ge2\cdot18-1$, so $\sigma\ge S\ge L\ge3/5$ by Lemmas~\ref{L:int}, \ref{L:loc}. Bull, house: if all triangle classes are $\ge3$, cap (triangle classes at $3$, others at $3$) and argue as before; otherwise Lemma~\ref{L:tri} ($c\le2$, $n\ge12$). Paw: a triangle class $\le4$ is excluded by Lemma~\ref{L:tri}; if all triangle classes are $\ge5$ and the pendant class is $\ge2$, cap at $5$ ($|R(w')|\le20$, $N\ge39$).\end{proof}
+
+\paragraph{The paw family.} Let the pendant class have size $1$, joined to the class $X$ ($|X|=x$), and $Y,Z$ the other triangle classes ($y,z$). By Lemma~\ref{L:blow}(b) the nonzero eigenvalues are the roots of $q(\lambda)=\lambda^4-m\lambda^2-2T\lambda+T$, $m=xy+xz+yz+x$ (the number of edges), $T=xyz$.
+\begin{lemma}\label{L:roots}
+$q$ has roots $\rho_1>\rho_2>0>\rho_3\ge\rho_4$ with $\rho_2<\tfrac12<\rho_1$, and $\sigma=2m+6n^2-6n\rho_1-2n\rho_2$. For $r\in(0,\tfrac12)$: $q(r)<0\Rightarrow\rho_2<r$; for $L>\rho_2$: $q(L)>0\Rightarrow L>\rho_1$. Also $\tfrac12-\frac m{8T}<\rho_2\le\tfrac12-\eta_1$, $\eta_1=\frac{4m-1}{16(2T+m)}$.
+\end{lemma}
+\begin{proof} $q$ is the characteristic polynomial of a real symmetric matrix, so its roots are real; $q(0)=T>0$ and $q(\tfrac12)=\tfrac1{16}-\tfrac m4<0$, and by Descartes' rule there are exactly two positive roots, one in $(0,\tfrac12)$ and one above $\tfrac12$; the other two are negative. $q<0$ exactly on $(\rho_2,\rho_1)\cup(\rho_4,\rho_3)$, which gives the two implications. The formula for $\sigma$ follows from \eqref{sig}, $\sum\rho_i=0$ and $\sum\rho_i^2=2m$. Finally $q(\tfrac12-\eta)\le\tfrac1{16}-\tfrac m4+\eta(m+2T)$ is $\le0$ for $\eta\le\eta_1$, and $q(\tfrac12-\tfrac m{8T})\ge\frac{m^2}{8T}(1-\frac m{8T})>0$.\end{proof}
+
+\begin{proposition}[isolated vertices]\label{P:iso} If $t\ge1$ then $\rho_1\le2n-0.78$, hence $\sigma\ge0.6084$.\end{proposition}
+\begin{proof} Let $s=x+y+z\le3n-2$, $V=\sum(x_i-s/3)^2$; then $m=\tfrac{s^2}3-\tfrac V2+x\le\tfrac{s^2}3+\tfrac s3+\tfrac13$ (as $x\le\tfrac s3+\sqrt{2V/3}$) and $T\le(s/3)^3$. With $L=2n-0.78$, $q(L)=L^4-mL^2-T(2L-1)$ is bounded below by the same expression with $s=3n-2$, which equals $\tfrac{174}{25}n^3-\tfrac{82777}{7500}n^2+\tfrac{9698573}{1687500}n-\tfrac{168204593}{168750000}>0$ for $n\ge1$ [exact computation]. As $L>\tfrac12>\rho_2$, Lemma~\ref{L:roots} gives $\rho_1<L$ and $\sigma\ge(\rho_1-2n)^2>0.78^2$.\end{proof}
+
+\paragraph{No isolated vertices.} Then $x+y+z=3n-1$; write $x=n+p$, $y=n+q$, $z=n+r$, $p+q+r=-1$, $k=p+1$, $D=k^2+q^2+r^2=2(q^2+qr+r^2)$. $D$ is even, $D=0$ iff $G=H_n$, and $(q-r)^2=2D-3k^2$. Writing $\rho_2=\tfrac12-e$, $q=(\lambda-\rho_2)c_3(\lambda)$ with $c_3(\lambda)=\lambda^3+\rho_2\lambda^2+(\rho_2^2-m)\lambda+\rho_2^3-m\rho_2-2T$. Let $\kappa=3/5$ and $L=(2m+6n^2-2n\rho_2-\kappa)/(6n)>0$. Then $\sigma\ge\kappa$ iff $\rho_1\le L$ iff $c_3(L)\ge0$, and as a polynomial identity [exact computation, symbolic]
+\begin{multline*}216n^3c_3(L)=\Pi:=432en^5+36(3A+8e^2-12e-9\kappa+6p+3)n^4\\
+-4(18Ae-54Ap-27A+40e^3-48e^2-36ep-27\kappa+108p^3+108p^2+108p+27)n^3\\
++6Z(-3A+4e^2-4e-6\kappa+6p+6)n^2-6Z^2n+Z^3,\end{multline*}
+with $A=p^2+q^2+r^2=D-2k+1$ and $Z=1+2p-A-\kappa$.
+
+\begin{theorem}[uniform tail]\label{T:tail}
+Let $n\ge1000$ and $\sigma<3/5$ in this family with $D\ge2$. Then $e=\theta/n$ with $\theta\in[0.37,0.4376]$, $D<3n$, $3k^2\le2D$, and $\Pi/n^4\ge83.7D-36.9>0$, a contradiction.
+\end{theorem}
+\begin{proof} \emph{Domain.} From Lemma~\ref{L:dens} and $m\le\tfrac{s^2}3-\tfrac V2+\tfrac s3+\sqrt{2V/3}$ ($s=3n-1$): $\tfrac V2-\sqrt{2V/3}<1.3238n-0.45$, whence $V\le2.75n$; then $D\le V+\tfrac23+2\sqrt{2V/3}<3n$, every class has $\ge0.95n$ vertices, $T\ge0.857n^3$, and by Lemma~\ref{L:roots} $0.37/n\le\eta_1\le e<\frac m{8T}\le0.4376/n$ [each a one-variable polynomial inequality, exact computation]. \emph{Estimate.} Substituting $e=\theta/n$, $\Pi/n^4=432\theta+108D-324\kappa+\sum c\,D^ak^b\theta^cn^{-j}$ with every remaining monomial having $j\ge1$ and $2a+b\le2j+2$. Using $|k|\le\sqrt{2D/3}$, $0\le\theta\le\tfrac12$, $\sqrt D\le D/20+5$, $D^{(2a+b)/2}\le D(3n)^{(2a+b-2)/2}$ and $n\ge1000$, the sum is at most $24.24D+2.27$ in absolute value [exact rational computation over all $96$ monomials]. Hence $\Pi/n^4\ge(108-24.24)D+432\cdot0.37-194.4-2.27\ge83.7D-36.9$.\end{proof}
+
+\begin{proposition}[finite range; exact computation]\label{P:fin}
+For $20\le n\le1500$, every member of the family with $t=0$ other than $H_n$ satisfies $\sigma>3/5$.
+\end{proposition}
+\noindent\emph{Method.} By Lemma~\ref{L:dens} (with $c=0.7746\le2n$) it suffices to treat $m>\tfrac34(2n-0.7746)^2$. The identity $(p-1)^2+q^2+r^2=2(3n^2-n-m)+2$ confines these to an explicit box; all $5{,}403{,}046$ members are certified by two exact evaluations: $q(r_{hi})<0$ for $r_{hi}=\tfrac12-\eta_1\in(0,\tfrac12)$, and $q(L)>0$ for $L=(2m+6n^2-2nr_{hi}-\tfrac35)/(6n)>r_{hi}$; by Lemma~\ref{L:roots}, $\sigma>2m+6n^2-6nL-2nr_{hi}=\tfrac35$. Coverage was confirmed by a direct enumeration of all $(x,y,z)$ (identical counts for each $n$).
+
+\begin{proposition}[small orders; exact computation]\label{P:small}
+For $3\le n\le19$, every graph of rank $4$ other than $H_n$ has $\sigma\ge3/5$.
+\end{proposition}
+\noindent\emph{Method.} Bipartite reduced graphs: Lemma~\ref{L:bip}; $K_4$: Lemma~\ref{L:K4}. For the other five reduced graphs, all $w$ with $\sum w_i\le3n$ ($\sum_n\binom{3n}{k}$ vectors, $258{,}026{,}374$ in total over these five and $1{,}665{,}354$ for $K_4$) are filtered by $m>\tfrac34(2n-0.7746)^2$; the $1{,}670$ survivors are $H_n$ ($17$) and $1{,}653$ graphs certified $\sigma\ge3/5$ both by Sturm isolation and by Sylvester inertia (smallest bound $1.0746$).
+
+\section{The graph $H_n$ and the proof of Theorem~\ref{main}}
+By \cite[Thm.~4]{JSS}, $\spec H_n=\{-n,0^{(3n-4)}\}\cup\{\text{roots of }c(x)=x^3-nx^2-(2n^2-n-1)x+n^2-n\}$, roots $\rho_1>\rho_2>0>\rho_3$, and $\sigma(H_n)=(2n-\rho_1)^2+\rho_2^2+(2n-\rho_1-\rho_2)^2$.
+\begin{lemma}\label{L:H} $\sigma(H_n)<0.5748$ for all $n\ge3$, with maximum at $n=3$ ($0.5747959709\ldots$), and the bounds of Theorem~\ref{main} hold for $n\ge20$.\end{lemma}
+\begin{proof} For $n\ge20$: $c(\tfrac12)<0<c(\tfrac12-\tfrac1n)$ and $c(2n-\tfrac12-\tfrac1n)<0<c(2n-\tfrac12+\tfrac1n)$ (polynomial inequalities in $n$), so $\rho_2\in(\tfrac12-\tfrac1n,\tfrac12)$, $2n-\rho_1\in(\tfrac12-\tfrac1n,\tfrac12+\tfrac1n)$ and the bounds follow. For $3\le n\le19$: exact root isolation [exact computation].\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}] Rank $1$ does not occur. If $\rk A(G)\ge5$ or $\le3$: Propositions~\ref{P:56}, \ref{P:3} give $\sigma(G)\ge0.59596$. If $\rk A(G)=4$: for $n\le19$ Proposition~\ref{P:small}; for $n\ge20$, if $\sigma(G)<3/5$ then Proposition~\ref{P:red} applies, and Proposition~\ref{P:iso} ($t\ge1$), Proposition~\ref{P:fin} ($t=0$, $n\le1500$) and Theorem~\ref{T:tail} ($t=0$, $n\ge1000$) show $G=H_n$. In all cases $\sigma(G)\ge0.5959>0.5748>\sigma(H_n)$ by Lemma~\ref{L:H}.\end{proof}
+
+\section{Computation, limitations and disclosure}
+All load-bearing computations use integers and rationals. Additional, independently written checks have the following scope, which is not uniform: the rank-4 classification is re-proved by a second argument (all graphs on at most $7$ vertices); the $1{,}653$ small-order certificates are all re-certified by Sylvester inertia; for $20\le n\le1500$ the $5{,}403{,}046$ paw-family certificates are produced once, while a separate direct enumeration confirms the size of the domain for every $n$ and $2{,}054$ selected members (including those nearest the boundary of the necessary condition) are re-certified by inertia; Theorem~\ref{T:tail} has no second proof, only an exact search of $3{,}150$ extreme configurations that found no violation; the bound on $\sigma(H_n)$ is re-checked by bisection. Mutation and fail-closed tests are included. Floating point is used only to propose rational thresholds that are then verified exactly. Not covered: the Manhattan case $p=1$. Not done: peer review; formalisation in a proof assistant. Related prior work: a public preregistration (GitHub \texttt{the-omega-institute/trureturing} issue \#26696, 4 November 2026) concerns Problem~21, not Conjecture~20.
+
+\begin{thebibliography}{9}
+\bibitem{JSS} I.\,M.~Jovanovi\'c, J.~Sedlar, R.~\v{S}krekovski, Disproving two conjectures on the cospectrality of complete tripartite graphs, arXiv:2610.18636v2 (2026).
+\bibitem{AZ} A.~Abdollahi, N.~Zakeri, Cospectrality of multipartite graphs, Ars Math.\ Contemp.\ 22 (2022) \#P1.06.
+\bibitem{Nik} V.~Nikiforov, Some inequalities for the largest eigenvalue of a graph, Combin.\ Probab.\ Comput.\ 11 (2002) 179--189.
+\bibitem{CHY4} G.\,J.~Chang, L.-H.~Huang, H.-G.~Yeh, A characterization of graphs with rank 4, Linear Algebra Appl.\ 434 (2011) 1793--1798.
+\bibitem{BH} A.\,E.~Brouwer, W.\,H.~Haemers, Spectra of Graphs, Springer, 2012.
+\bibitem{P21} codebydaksh, A computer-assisted spectral rank bound and Problem~21, 2026 (companion note, in this archive).
+\end{thebibliography}
+\end{document}

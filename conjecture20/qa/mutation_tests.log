@@ -1,0 +1,20 @@
+   [finding] earlier audit script with a FALSE Pi under python -O: exit=0, printed VERIFIED=True
+ACCEPTED (BAD)  earlier audit script under -O detects mutated Pi (expected to FAIL: this is the defect)
+REJECTED (good) hardened script under -O (mutated Pi)
+REJECTED (good) hardened script normal run (mutated Pi)
+ACCEPTED (control) genuine paw table
+REJECTED (good) paw table: one n omitted
+REJECTED (good) paw table: one n duplicated
+REJECTED (good) paw table: one uncertified member
+REJECTED (good) paw table: one member silently dropped
+REJECTED (good) certifier mutation: kappa raised to 19/10
+REJECTED (good) certifier mutation: box radius shrunk by 4
+ACCEPTED (control) genuine small-n table
+REJECTED (good) small-n: record omitted
+REJECTED (good) small-n: record duplicated
+REJECTED (good) small-n: bound below 3/5
+REJECTED (good) small-n: extra H_n label
+REJECTED (good) tail falsifier detects an over-claimed slope (110 D)
+
+13/14 rejected-as-expected; unexpected acceptances: []
+MUTATION TESTS PASSED (the earlier-audit -O defect is reported above as a finding)

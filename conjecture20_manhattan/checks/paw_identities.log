@@ -1,0 +1,8 @@
+PASS S*(l1-l2)^2 = S(2M - S^2) + 4R
+PASS S*(v1-v2)^2 = S(2M - S^2) - 4R
+PASS phi(S) = S^2(S^2-M)^2 - 4 Rw S^2 - 4R^2 = 0 at S=l1+l2
+ALL PASS
+PASS paw quotient charpoly (3, 4, 2, 1): t^4 - m t^2 - 2xyz t + xyzw
+PASS paw quotient charpoly (5, 5, 4, 1): t^4 - m t^2 - 2xyz t + xyzw
+PASS paw quotient charpoly (2, 7, 3, 3): t^4 - m t^2 - 2xyz t + xyzw
+PASS paw quotient charpoly (6, 4, 5, 2): t^4 - m t^2 - 2xyz t + xyzw

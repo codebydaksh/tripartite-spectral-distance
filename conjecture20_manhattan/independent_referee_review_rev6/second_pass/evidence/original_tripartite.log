@@ -1,0 +1,9 @@
+PASS t>=1: 4/3 > 11/9 >= T(n) for n>=3
+PASS Q = d1^2+d1 d2+d2^2 never equals 2
+PASS rho=0.385 >= 2/sqrt(27)  (rho^2 >= 4/27)
+PASS r^2 >= 1.5*T(3)/3
+PASS Q>=3 impossible: T^2 + 8 rho sqrt(1.5T/n) + T^3/(24n) = 3.9271 < 4 at n=3 (decreasing in n)
+PASS Q=1: 4/3 >= (1+2/(9n))^2 at n=3 (hence all n>=3)
+PASS enumeration n=3..25: 81180 tripartite graphs (all except K_n,n,n) have sigma > T(n); smallest exact margin 0.10343 at n=3, (a,b,c,t)=(2, 3, 4, 0)
+ALL TRIPARTITE CHECKS PASS
+exit=0

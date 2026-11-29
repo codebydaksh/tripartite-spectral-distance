@@ -1,0 +1,15 @@
+/usr/local/lib/python3.13/site-packages/networkx/algorithms/graph_hashing.py:211: UserWarning: The hashes produced for graphs without node or edge attributes changed in v3.5 due to a bugfix (see documentation).
+  node_labels = _init_node_labels(G, edge_attr, node_attr)
+N=1: cographs=1, reduced=0, reduced with <=2 negative eigenvalues=0
+N=2: cographs=2, reduced=1, reduced with <=2 negative eigenvalues=1
+    g6=A_       inertia(+,0,-)=(1,0,1) edges=1
+N=3: cographs=4, reduced=1, reduced with <=2 negative eigenvalues=1
+    g6=Bw       inertia(+,0,-)=(1,0,2) edges=3
+N=4: cographs=10, reduced=3, reduced with <=2 negative eigenvalues=2
+    g6=Ct       inertia(+,0,-)=(2,0,2) edges=4
+    g6=C`       inertia(+,0,-)=(2,0,2) edges=2
+N=5: cographs=24, reduced=5, reduced with <=2 negative eigenvalues=0
+N=6: cographs=66, reduced=13, reduced with <=2 negative eigenvalues=0
+N=7: cographs=180, reduced=27, reduced with <=2 negative eigenvalues=0
+N=8: cographs=522, reduced=67, reduced with <=2 negative eigenvalues=0
+N=9: cographs=1532, reduced=157, reduced with <=2 negative eigenvalues=0

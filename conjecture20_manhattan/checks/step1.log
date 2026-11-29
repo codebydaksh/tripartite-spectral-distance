@@ -1,0 +1,4 @@
+(b) theta2(P4) in (0.618033988750, 0.618033988750];  2*theta2 = sqrt5-1 > 11/9: OK
+(c) n^3*c(2n-1/2-1/(3n)) = ['-1/27', '-1/6', '-1/36', '17/24', '-1/4']  < 0 for all n >= 3: OK
+    => lambda1(H_n) > 2n - 1/2 - 1/(3n), sigma1(H_n) < 1 + 2/(3n) <= 11/9 < sqrt5 - 1
+STEP 1 PASSED: any H with sigma1(H) <= sigma1(H_n) is P4-free (a cograph), for every n >= 3

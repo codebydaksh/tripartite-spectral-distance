@@ -1,0 +1,167 @@
+% Author: codebydaksh (https://github.com/codebydaksh)
+% Repository: https://github.com/codebydaksh/tripartite-spectral-distance
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Hn}{\mathcal H_n}
+\newcommand{\Knnn}{K_{n,n,n}}
+\newcommand{\Qt}{\tilde Q}
+\newcommand{\Pt}{\tilde P}
+\title{The nearest graph to $K_{n,n,n}$ in Manhattan spectral distance}
+\author{codebydaksh\\ \small\url{https://github.com/codebydaksh}\\ \small Code and certificates: \url{https://github.com/codebydaksh/tripartite-spectral-distance}\thanks{Prepared with AI assistance (ChatGPT, OpenAI; Claude, Anthropic); the author takes responsibility for all claims. Not peer reviewed; not formalised in a proof assistant. Computer-assisted: the exact checks are in the repository (folder \texttt{conjecture20\_manhattan}). Revision~2 incorporates corrections from an independent AI-assisted referee audit; it is not a human review.}}
+\date{Revision 2, 25 November 2026 Distribution rev8.}
+\begin{document}
+\hypersetup{pdfauthor={codebydaksh},pdftitle={The nearest graph to K(n,n,n) in Manhattan spectral distance},pdfsubject={https://github.com/codebydaksh/tripartite-spectral-distance},pdfkeywords={arXiv:2610.18636, cospectrality, complete tripartite graph, Manhattan spectral distance, cograph}}
+\maketitle
+\begin{abstract}
+For graphs $G,H$ of the same order, let $\sigma(G,H)=\sum_i|\lambda_i(G)-\lambda_i(H)|$ be the Manhattan spectral distance. Jovanovi\'c, Sedlar and \v Skrekovski introduced the graph $\Hn=(n-1)K_1\vee(K_1\cup K_{n,n})$ and conjectured (Conjecture~20 of arXiv:2610.18636, case $p=1$) that for every $n\ge3$ it is the unique graph on $3n$ vertices, other than $\Knnn$, nearest to $\Knnn$, and that the minimum distance tends to $1$. We give a computer-assisted proof of both statements. Every graph other than $\Knnn$ and $\Hn$ has distance at least $1+\frac2{3n}$, while $1<\sigma(\Knnn,\Hn)<1+\frac2{3n}$. A graph closer than $1+\frac2{3n}$ must be a cograph with at most two negative eigenvalues, hence a complete tripartite graph or a blow-up of the paw, plus isolated vertices. For both families we derive closed forms for the distance and exact identities in which the deviation of the part sizes appears as an integer quadratic form. The complete tripartite case is proved by hand for all $n\ge3$; the paw case is proved by explicit exact bounds for $n\ge200$ and by exact enumeration below.
+\end{abstract}
+
+\section{Result}
+Throughout, $n\ge3$, $N=3n$, and eigenvalues are sorted non-increasingly. The spectrum of $\Knnn$ is $\mu=(2n,0^{(N-3)},-n,-n)$. Write $\sigma(H)=\sigma(\Knnn,H)$ and $T_n=1+\frac{2}{3n}$.
+\begin{theorem}\label{thm:main}
+For every $n\ge3$:
+\begin{enumerate}
+\item[(a)] every graph $H$ on $3n$ vertices with $H\not\cong\Knnn$ and $H\not\cong\Hn$ satisfies $\sigma(H)\ge T_n$;
+\item[(b)] $1<\sigma(\Hn)<T_n$.
+\end{enumerate}
+Hence $\Hn$ is the unique nearest graph to $\Knnn$ in Manhattan spectral distance, and the minimum $\sigma(\Hn)$ tends to $1$ (Conjecture~20 of \cite{JSS}, case $p=1$).
+\end{theorem}
+The Euclidean case ($p=2$) is treated in a companion manuscript in the same repository. The route through $\lambda_2$ was suggested by the authors of \cite{JSS}. For $n=2$ (outside the conjecture) the analogue also holds, by exhaustive exact computation over all $156$ graphs on six vertices.
+
+\paragraph{Tools.} (i) Since $\operatorname{tr}A(H)=\operatorname{tr}A(\Knnn)=0$, $\sum_i(\lambda_i(H)-\mu_i)=0$, so $\sigma(H)=2\sum_i(\lambda_i(H)-\mu_i)_+=2\sum_i(\mu_i-\lambda_i(H))_+$; in particular $\sigma(H)\ge 2(\lambda_i(H)-\mu_i)_+$ and $\sigma(H)\ge2(\mu_i-\lambda_i(H))_+$ for every $i$. (ii) For a $K_{\omega+1}$-free graph with $m$ edges, $\lambda_1^2\le 2m(1-1/\omega)$ \cite{Nik}; with Tur\'an's theorem, a $K_4$-free graph on $s$ non-isolated vertices has $\lambda_1\le 2s/3$. (iii) No cograph has an eigenvalue in $(-1,0)$ \cite{MT,Gho,Survey}.
+
+\section{The graph $\Hn$}
+$\Hn$ is the blow-up $\mathrm{paw}(n,n,n-1,1)$ in the notation of Section~5: classes $X,Y,Z,W$ of sizes $n,n,n-1,1$, with $X,Y,Z$ pairwise completely joined and $W$ joined to $Z$. Its nonzero eigenvalues are the roots of $q(t)=t^4-mt^2-2Rt+R$ with $m=3n^2-n-1$, $R=n^2(n-1)$.
+\begin{lemma}\label{lem:Hn}
+$\sigma(\Hn)=2(2n-\lambda_1(\Hn))$ and $1<\sigma(\Hn)<T_n$.
+\end{lemma}
+\begin{proof}
+Exactly, $q(t)=(t+n)\,c(t)$ with $c(t)=t^3-nt^2-(2n^2-n-1)t+n^2-n$ (the vector $\mathbf 1_X-\mathbf 1_Y$ is an eigenvector for $-n$). Now $c(-n)=-2n<0<n^2-n=c(0)$, so $c$ has a root $r\in(-n,0)$. The paw blow-up has inertia $(2,\cdot,2)$ (Lemma~\ref{lem:closed}), so the other two roots of $c$ are $\lambda_1>\lambda_2>0$ and the negative eigenvalues are $-n\le r$. Further $c(\tfrac12)=\tfrac58-\tfrac{3n}4<0$, so $\lambda_2<\tfrac12<\lambda_1$; and $\lambda_1\le2n$ by Tool (ii). Hence $\sigma(\Hn)=(2n-\lambda_1)+\lambda_2+(r+n)=2(2n-\lambda_1)$ by $\lambda_1+\lambda_2+r-n=0$. Since $c<0$ exactly on $(-\infty,r)\cup(\lambda_2,\lambda_1)$ and both test points below exceed $\tfrac12>\lambda_2$:
+\begin{gather*} c(2n-\tfrac12)=\tfrac{14n-5}{8}>0\ \Rightarrow\ \lambda_1<2n-\tfrac12,\\ n^3c\bigl(2n-\tfrac12-\tfrac1{3n}\bigr)=-\tfrac{n^4}4+\tfrac{17n^3}{24}-\tfrac{n^2}{36}-\tfrac n6-\tfrac1{27}<0\ \Rightarrow\ \lambda_1>2n-\tfrac12-\tfrac1{3n}\end{gather*}
+(the second polynomial has only negative coefficients after $n=3+j$). Therefore $1<\sigma(\Hn)<1+\frac{2}{3n}$.
+\end{proof}
+
+\section{Reduction to two families}
+\begin{lemma}[cograph]\label{lem:M1}
+If $\sigma(H)<T_n$, then $H$ has no induced $P_4$.
+\end{lemma}
+\begin{proof}
+By Tool (i), $\sigma(H)\ge2(\lambda_2(H)-\mu_2)_+=2\max(\lambda_2(H),0)$. An induced $P_4$ gives $\lambda_2(H)\ge\lambda_2(P_4)=\frac{\sqrt5-1}2$ by interlacing, so $\sigma(H)\ge\sqrt5-1>\frac{11}9\ge T_n$ (as $405>400$).
+\end{proof}
+\textbf{Blow-ups.} Every graph $H$ on $N$ vertices without isolated vertices that is not edgeless is a blow-up $R(w)$ of a \emph{reduced} graph $R$ (no isolated vertices; no two vertices with equal open neighbourhoods): $R$ has one vertex per distinct nonzero row of $A(H)$, each class of equal rows is an independent set of size $w_v\ge1$, and with the $N\times|R|$ class-incidence matrix $B$ one has $A(H)=BA(R)B^{\mathsf T}$. Its nonzero eigenvalues are those of $A(R)\,\mathrm{diag}(w)$, i.e.\ of $W^{1/2}A(R)W^{1/2}$, which is congruent to $A(R)$; so $H$ and $R$ have the same numbers $n_+$, $n_-$ of positive and negative eigenvalues. $R$ is an induced subgraph of $H$. In general $H=R(w)\cup tK_1$; the edgeless graph $3nK_1$ (no $R$) has $\sigma=4n$.
+\begin{lemma}[two families]\label{lem:M2}
+If $\sigma(H)<T_n$, then $H=K_{a,b,c}\cup tK_1$ or $H=\mathrm{paw}(x,y,z,w)\cup tK_1$.
+\end{lemma}
+\begin{proof}
+$H$ is not edgeless ($4n>T_n$) and is a cograph (Lemma~\ref{lem:M1}). By Tool (i), $\sigma(H)\ge 2(\mu_{N-2}-\lambda_{N-2}(H))_+=2(-\lambda_{N-2}(H))_+$. If $n_-(H)\ge3$ then $\lambda_{N-2}(H)<0$, hence $\le-1$ by Tool (iii), and $\sigma(H)\ge2>T_n$. So the reduced cograph $R$ satisfies $n_-(R)=n_-(H)\le2$.
+If $R$ is disconnected, each component has an edge, hence $n_-\ge1$; so $R$ has two components, each with $n_-=1$. A connected cograph $A\vee B$ with $n_-=1$ contains no $K_3$ ($n_-(K_3)=2$), so $A$ and $B$ are edgeless and the component is complete bipartite, hence $K_2$ after reduction: $R=2K_2$.
+If $R=A\vee B$ is connected and both sides contain an edge, $R\supseteq K_4$ ($n_-=3$); so one side is edgeless, and by reducedness it is a single vertex: $R=K_1\vee A$. If $A$ is edgeless, $R=K_2$. Otherwise $A$ has at most one isolated vertex and exactly one non-trivial component $C$: two would give an induced $K_1\vee2K_2$, whose characteristic polynomial $(x+1)^2(x-1)(x^2-x-4)$ has three negative roots. If $C=C_1\vee C_2$ had an edge inside $C_1$ we would get $K_4$, so $C$ is complete bipartite, hence $K_2$ after reduction. Thus $R\in\{K_2,K_3,\mathrm{paw},2K_2\}$.
+If $R\in\{K_2,2K_2\}$ then $H$ is bipartite, its spectrum is symmetric, and $\sigma(H)\ge|\lambda_1-2n|+|{-\lambda_1}+n|\ge n\ge3>T_n$. The cases $R=K_3$ and $R=\mathrm{paw}$ are the two families.
+\end{proof}
+The classification was cross-checked by enumerating all cographs on at most $10$ vertices (counts $2,4,10,24,66,180,522,1532,4624$, OEIS A000084): the reduced ones with $n_-\le2$ are exactly $K_2,K_3,\mathrm{paw},2K_2$. Torga\v sev \cite{Tor} classified all graphs with exactly two negative eigenvalues by their canonical graphs; Lemma~\ref{lem:M2} only needs the cograph case, proved above directly.
+
+\section{Complete tripartite graphs}
+\begin{proposition}\label{prop:tri}
+If $H=K_{a,b,c}\cup tK_1$ with $1\le a\le b\le c$ and $H\not\cong\Knnn$, then $\sigma(H)\ge T_n$.
+\end{proposition}
+\begin{proof}
+With $m=ab+bc+ca$, the nonzero eigenvalues are the roots $\lambda>0>\nu_1\ge\nu_2$ of $f(x)=x^3-mx-2abc$. Put $u=2n-\lambda$ and $D=\nu_1-\nu_2$. Since $\nu_1+\nu_2=-\lambda$, we get $\nu_i+n=\frac{u\pm D}2$ and
+\begin{equation}\label{eq:A1}\sigma(H)=|u|+\max(|u|,D).\end{equation}
+If $t\ge1$, Tool (ii) gives $\lambda\le 2(3n-1)/3$, so $\sigma\ge2u\ge\frac43>\frac{11}9\ge T_n$. Let $t=0$, $a,b,c=n+d_i$, $\sum d_i=0$, $Q=\frac12\sum d_i^2=d_1^2+d_1d_2+d_2^2=(d_1-d_2)^2+3d_1d_2$, so $Q\equiv(d_1-d_2)^2\not\equiv2\pmod 3$: $Q\in\{1,3,4,7,\dots\}$, with $Q=0$ iff $H=\Knnn$. Let $P=d_1d_2d_3$; the $d_i$ are the roots of $t^3-Qt-P$, so $27P^2\le4Q^3$; and $u\ge0$ by Tool (ii). Vieta gives $D^2=4m-3\lambda^2$, which in terms of $u$ is
+\begin{equation}
+4Q=12nu-3u^2-D^2.\tag{I}
+\end{equation}
+For independent symbols one has the polynomial identity $n(3D^2-3u^2-4Q)+8P-D^2u+u^3+4f(2n-u)=(3n-u)\bigl(D^2+4Q-12nu+3u^2\bigr)$; since $f(2n-u)=f(\lambda)=0$ and the last factor vanishes by (I),
+\begin{equation}
+4Q=3D^2-3u^2+\tfrac1n\bigl(8P-D^2u+u^3\bigr).\tag{II}
+\end{equation}
+Suppose $\sigma<T_n$. By \eqref{eq:A1}, $u<T_n/2$ and $D<T_n-u$; by (I), $Q<3nT_n/2$.
+If $Q\ge3$, then (II) with $-3u^2\le0$, $-D^2u\le0$ gives $4Q<3T_n^2+\frac1n(8|P|+T_n^3/8)$, and $|P|\le\frac{2}{\sqrt{27}}Q^{3/2}<\frac{2}{\sqrt{27}}\,Q\sqrt{3nT_n/2}$, so
+$4<T_n^2+\tfrac{16}{\sqrt{27}}\sqrt{3T_n/(2n)}+\tfrac{T_n^3}{24n}$. The right side decreases in $n$ and is $<3.928$ at $n=3$: a contradiction.
+If $Q=1$ then $P=0$ ($H=K_{n-1,n,n+1}$). (II) gives $3D^2=4+3u^2-\frac{u^3}{n}+\frac{D^2u}{n}\ge4$, because $0\le u<T_n/2<1$ makes $3u^2-u^3/n\ge0$; so $D\ge2/\sqrt3$. Then (I) gives $12nu\ge4+\frac43$, i.e.\ $u\ge\frac4{9n}$. So $\sigma\ge u+D\ge\frac2{\sqrt3}+\frac4{9n}\ge T_n$, since $\frac43\ge(1+\frac2{9n})^2$: a contradiction.
+\end{proof}
+\begin{remark}
+$\sigma(K_{n-1,n,n+1})\to2/\sqrt3$. An exact enumeration for $3\le n\le25$ ($81{,}180$ graphs other than $\Knnn$) confirms $\sigma\ge T_n$; among the root-certified cases the smallest certified lower bound for $\sigma-T_n$ is $0.103$, at $K_{2,3,4}$. These numbers illustrate, they do not prove, a gap of constant size.
+\end{remark}
+
+\section{Paw blow-ups}
+Let $H=\mathrm{paw}(x,y,z,w)\cup tK_1$: classes $X,Y,Z,W$ (independent sets) with $X,Y,Z$ pairwise completely joined and $W$ completely joined to $Z$. With $m=xy+z(x+y+w)$ and $R=xyz$, the nonzero eigenvalues are the roots of $t^4-mt^2-2Rt+Rw$ (the characteristic polynomial of the quotient matrix, checked symbolically).
+\begin{lemma}[inertia and closed form]\label{lem:closed}
+(a) $H$ has inertia $(2,\cdot,2)$: $\lambda_1>\lambda_2>0>\nu_1\ge\nu_2$, so
+\[\sigma(H)=|\lambda_1-2n|+\lambda_2+|\nu_1+n|+|\nu_2+n|,\qquad \sigma(H)\ge2\lambda_2,\qquad \sigma(H)\ge2(2n-\lambda_1).\]
+(b) Let $S=\lambda_1+\lambda_2=-(\nu_1+\nu_2)$ and $D=\nu_1-\nu_2$. Then
+\[S(\lambda_1-\lambda_2)^2=S(2m-S^2)+4R,\quad S D^2=S(2m-S^2)-4R,\quad 4Rw=\lambda_1\lambda_2(S^2-D^2),\]
+and $|\nu_1+n|+|\nu_2+n|=\max(D,|2n-S|)$.
+(c) $\varphi(X):=X^2(X^2-m)^2-4RwX^2-4R^2=\prod_{r\in\{\lambda_2,\nu_1,\nu_2\}}\bigl(X^2-(\lambda_1+r)^2\bigr)$, and $S$ is its largest root.
+\end{lemma}
+\begin{proof}
+(a) By the congruence above, the inertia equals that of the paw. The paw's adjacency matrix has determinant $+1$ and trace $0$; four nonzero eigenvalues with positive product and zero sum must be two positive and two negative. $\lambda_1>\lambda_2$ by Perron--Frobenius (connected base). (b),(c) Polynomial identities in four roots with $e_1=0$, $e_2=-m$, $e_3=2R$, $e_4=Rw$, checked symbolically; $\nu_i+n=\frac{(2n-S)\pm D}{2}$ gives the last formula. By zero sum, the pair sums of the roots are $\pm(\lambda_1+r)$, $r\in\{\lambda_2,\nu_1,\nu_2\}$. Now $\lambda_1+\nu_i<\lambda_1+\lambda_2$, and $-(\lambda_1+\nu_i)\le\lambda_1+\lambda_2$ because $|\nu_i|\le\lambda_1$ (Perron--Frobenius). So $S=\lambda_1+\lambda_2$ is the largest root of $\varphi$.
+\end{proof}
+\begin{proposition}\label{prop:paw-easy}
+Let $H=\mathrm{paw}(x,y,z,w)\cup tK_1$ with $\sigma(H)<T_n$. Then $t=0$, and $w=1$ if $n\ge4$.
+\end{proposition}
+\begin{proof}
+If $t\ge1$, Tool (ii) on $3n-1$ vertices gives $\sigma\ge2(2n-\lambda_1)\ge\frac43>T_n$. Let $w\ge2$, $n\ge4$. If $\lambda_2\ge T_n/2$ then $\sigma\ge2\lambda_2\ge T_n$. Otherwise $2\lambda_2<T_n$, $D<T_n$ and $|2n-S|<T_n$ (all three are bounded by $\sigma$), so $S>2n-T_n>2T_n$. Lemma~\ref{lem:closed}(b) gives $w=2\lambda_2F$ with $F=\frac{(S-\lambda_2)(S^2-D^2)}{S((S-2\lambda_2)^2-D^2)}$. Its denominator is positive: $(S-2\lambda_2)^2-D^2>(S-T_n)^2-T_n^2=S(S-2T_n)>0$; its numerator is $<S^3$. So $F<\frac{S}{S-2T_n}$, which decreases in $S$, hence $F<\frac{2n-T_n}{2n-3T_n}$ and
+$w<T_n\frac{2n-T_n}{2n-3T_n}=T_n\bigl(1+\frac{2T_n}{2n-3T_n}\bigr)$. This decreases in $n$ and equals $\frac{287}{162}<2$ at $n=4$.
+\end{proof}
+For $w=1$, $t=0$ write $x=n+a$, $y=n+b$, $z=n-1+c$ with $a+b+c=0$ ($c$ is the offset of the merged class $Z\cup W$), $\Qt=\frac12(a^2+b^2+c^2)=c^2-ab$, $\Pt=abc$. Then $\Qt\in\{0,1,3,\dots\}$ with $\Qt=0$ iff $H=\Hn$, $c^2\le\frac43\Qt$, $27\Pt^2\le4\Qt^3$, and
+\[m=3n^2-n-\Qt+2c-1,\qquad R=n^3-n^2-n\Qt+nc+\Pt-c^2+\Qt.\]
+Put $s=2n-S$. Lemma~\ref{lem:closed} gives two exact relations: $J:=SD^2-S(2m-S^2)+4R=0$ and $\varphi(S)=0$. Expanding, $J=0$ reads
+\begin{equation}\label{eq:J}
+6n^2s=(2n-s)D^2+6ns^2-2ns+4n-4nc-2\Qt s-2s+4cs-s^3+4\Pt-4c^2+4\Qt,
+\end{equation}
+and $G:=\varphi(S)-6n^3J$ has degree four in $n$:
+\begin{equation}\label{eq:G}
+0=G=n^4\bigl(16\Qt-12D^2-12s+69s^2\bigr)+n^3A_3+n^2A_2+nA_1+A_0,
+\end{equation}
+with $A_3,\dots,A_0$ listed in the Appendix. To leading order, $s\approx\frac{4\Qt-6c+6}{9n}$ and $D^2\approx\frac43\Qt$, exactly as for $K_{a,b,c}$.
+\begin{proposition}\label{prop:paw-large}
+If $n\ge200$, $H=\mathrm{paw}(x,y,z,1)$ on $3n$ vertices and $H\not\cong\Hn$, then $\sigma(H)\ge T_n$.
+\end{proposition}
+\begin{proof}
+Suppose $\sigma<T_n$ and $\Qt\ge1$. From Lemma~\ref{lem:closed}: $|s|<T_n$, $0\le D<T_n$, and $0\le2n-\lambda_1\le T_n/2$. Tool (ii) gives $m\ge\frac34\lambda_1^2\ge\frac34(2n-\frac{T_n}2)^2$, i.e.\ $\Qt-2c\le\frac n2-\frac{3T_n^2}{16}<\frac n2$. With $c\le|c|\le K\sqrt{\Qt}$, $K=1.1548\ge\sqrt{4/3}$, this gives $\sqrt{\Qt}\le K+\sqrt{K^2+n/2}$, so $\Qt/n\le\bigl(K/\sqrt n+\sqrt{K^2/n+1/2}\bigr)^2$, which decreases in $n$ and is below $0.63<0.7$ at $n=200$. In every monomial use $|c|\le K\sqrt{\Qt}$, $|\Pt|\le0.385\,\Qt^{3/2}$ ($0.385^2\ge4/27$) and $|s|,D\le T_{200}$. Then \eqref{eq:J} bounds $|s|$, and \eqref{eq:G} (after dropping $-69s^2\le0$) gives
+\[16\Qt\le12D^2+12|s|+\tfrac{|A_3|}n+\tfrac{|A_2|}{n^2}+\tfrac{|A_1|}{n^3}+\tfrac{|A_0|}{n^4}.\]
+Dividing by $\Qt$ and maximising each of the resulting $76$ monomial bounds over $1\le\Qt\le0.7n$, every term becomes $\mathrm{const}\cdot n^{-e}$ with $e\ge0$; their sum at $n=200$ is the exact rational $14.94647979\ldots<16$. The full term ledger is the file \texttt{engine\_term\_ledger.csv}; an independent reconstruction by the referee gave the slightly larger valid bound $14.94653\ldots$, the difference coming only from different rational over-approximations of square roots. Hence $16\le\text{RHS}/\Qt\le14.9465<16$, a contradiction. Hence $\Qt=0$, i.e.\ $H=\Hn$.
+\end{proof}
+\begin{proposition}[finite range]\label{prop:paw-small}
+For $3\le n<200$, every $\mathrm{paw}(x,y,z,1)$ on $3n$ vertices other than $\Hn$, and for $3\le n\le8$ every $\mathrm{paw}(x,y,z,w)\cup tK_1$ other than $\Hn$, has $\sigma\ge T_n$.
+\end{proposition}
+\begin{proof}
+Exact computation. For $3\le n<200$ there are $\sum_n\lfloor(3n-2)^2/4\rfloor=5{,}895{,}545$ triples with $w=1$, $t=0$, $x\le y$; these include the $197$ triples of $\Hn$, leaving $5{,}895{,}348$ competitors. Of these, $5{,}876{,}348$ fail the exact integer test $48mn^2\ge(12n^2-3n-2)^2$, i.e.\ have $\lambda_1<2n-\frac{T_n}2$ by Tool (ii), hence $\sigma>T_n$. Each of the remaining $19{,}000$ is certified by isolating the roots of its quartic with Sturm sequences in exact rational arithmetic, with enclosures checked to be pairwise disjoint, and bounding $\sigma$ from below. Among these root-certified cases the smallest certified lower bound for $\sigma-T_n$ exceeds $0.8247$, at $\mathrm{paw}(2,3,3,1)$, $n=3$; this is a certified bound, not an exact value. For $3\le n\le8$, all $11{,}955$ paw blow-ups other than $\Hn$ with any $w$, $t$ are certified the same way; this covers $n=3$, $w\ge2$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+(a) Let $H\not\cong\Knnn,\Hn$ and suppose $\sigma(H)<T_n$. By Lemma~\ref{lem:M2}, $H$ is in one of the two families. Proposition~\ref{prop:tri}, or Propositions~\ref{prop:paw-easy}--\ref{prop:paw-small}, give $\sigma(H)\ge T_n$: a contradiction. (b) is Lemma~\ref{lem:Hn}. Uniqueness follows from (a) and (b), and the limit from $1<\sigma(\Hn)<1+\frac2{3n}$. \qed
+
+\section{Computations, checks and limitations}
+All load-bearing computations use exact rational arithmetic (Python \texttt{fractions}); floating point is used only for exploration and labelled diagnostics. The repository contains:
+\begin{itemize}
+\item symbolic checks of every identity used: (I), (II) and its factorisation, Lemma~\ref{lem:closed}, \eqref{eq:J}, \eqref{eq:G}, and the formulas for $m$ and $R$;
+\item the inequalities of Propositions~\ref{prop:tri}--\ref{prop:paw-large}, with the engine's $76$-term ledger;
+\item the enumerations, with every coverage count asserted against independent closed forms; the production verifier accepts no arguments or overrides;
+\item mutation and negative-control tests, including the two fail-open defects found by the referee in the previous revision, now rejected;
+\item an independent AI-assisted referee's supplementary scripts and logs (not human review).
+\end{itemize}
+The work has not been reviewed by a human expert or formalised. The bounding argument of Proposition~\ref{prop:paw-large} is executed by a short program whose logic should be read alongside the proof. The cograph eigenvalue theorem \cite{MT} is used as published.
+
+\appendix
+\section{The polynomials $A_i$ in \eqref{eq:G}}
+\small
+\input{appendix_A.tex}
+
+\begin{thebibliography}{9}
+\bibitem{JSS} I.~M.~Jovanovi\'c, J.~Sedlar, R.~\v Skrekovski, Disproving two conjectures on the cospectrality of complete tripartite graphs, arXiv:2610.18636v2 (2026).
+\bibitem{MT} A.~Mohammadian, V.~Trevisan, Some spectral properties of cographs, Discrete Math. 339(4) (2016) 1261--1264, doi:10.1016/j.disc.2015.11.005.
+\bibitem{Gho} E.~Ghorbani, Spectral properties of cographs and $P_5$-free graphs, Linear Multilinear Algebra, doi:10.1080/03081087.2018.1466865; arXiv:1602.02069.
+\bibitem{Survey} The spectral theory of cographs: a survey, organized by graph matrix, arXiv:2611.06981 (2026), Theorem~3.2.
+\bibitem{Nik} V.~Nikiforov, Some inequalities for the largest eigenvalue of a graph, Combin. Probab. Comput. 11 (2002) 179--189.
+\bibitem{Tor} A.~Torga\v sev, Graphs with exactly two negative eigenvalues, Math. Nachr. 122 (1985) 135--140, doi:10.1002/mana.19851220113.
+\end{thebibliography}
+\end{document}

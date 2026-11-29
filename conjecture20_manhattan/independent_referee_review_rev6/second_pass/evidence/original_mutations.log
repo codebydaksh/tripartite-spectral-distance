@@ -1,0 +1,12 @@
+paw: max relative residual of J, G over 300 random configs = 9.82e-11
+tripartite: max relative residual of (I),(II) = 1.51e-09
+mutation [KC below sqrt(4/3)]: REJECTED at the targeted check (good)
+mutation [RHO below 2/sqrt(27)]: REJECTED at the targeted check (good)
+mutation [alpha too small]: REJECTED at the targeted check (good)
+mutation [engine target 14 instead of 16]: REJECTED at the targeted check (good)
+mutation [wrong n^4 coefficient]: REJECTED at the targeted check (good)
+mutation [w>=2 bound at n=3 instead of 4]: REJECTED at the targeted check (good)
+mutation [bounds lowered by 9/10 in enumeration (min true margin 0.82)]: REJECTED at the targeted check (good)
+baseline (same harness settings) passes: True
+CROSS-CHECKS OK
+exit=0

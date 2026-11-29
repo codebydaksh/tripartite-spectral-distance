@@ -1,0 +1,7 @@
+# Author: codebydaksh (https://github.com/codebydaksh)
+# Repository: https://github.com/codebydaksh/tripartite-spectral-distance
+# Files created by running VERIFY.sh; not part of the release.
+__pycache__/
+*.pyc
+logs/*.log
+_mutant.py

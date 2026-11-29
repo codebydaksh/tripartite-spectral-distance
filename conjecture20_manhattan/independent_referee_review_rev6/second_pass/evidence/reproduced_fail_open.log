@@ -1,0 +1,30 @@
+=== coverage bypass ===
+PASS M = 3n^2 - n - Q + 2c - 1  (w=1, x=n+a, y=n+b, z=n-1+c, a+b+c=0)
+PASS R = xyz = n^3 - n^2 - nQ + nc + P - c^2 + Q
+PASS Q = c^2 - ab
+PASS G has degree 4 in n (n^5, n^6 terms cancel)
+PASS n^4 coefficient of G = 16Q - 12D^2 - 12s + 69s^2
+PASS J = -6n^2 s + Jrest with no n^2 s term in Jrest
+PASS 8R = S((l1-l2)^2 - D^2) with 2R = e3
+PASS 4 e4 = l1 l2 (S^2 - D^2)
+PASS t>=1 (any K4-free G): sigma >= 4/3 > 11/9 >= T(n)
+PASS w>=2 impossible for n>=4: w = 2*lam2*F < T(2n-T)/(2n-3T) = 1.7716 < 2 at n=4 (decreasing)
+PASS KC^2 >= 4/3 and RHO^2 >= 4/27
+PASS w=1,t=0, n>=200: RHS/Q <= 14.946479791952074 < 16  => Q < 1 => Q = 0 => G = H_n
+PASS integer Turan test equals rational test (spot check n=3..40)
+PASS enumeration w=1,t=0, 3<=n<200: 946 graphs, 78 survive the Turan filter, all have sigma > T(n); smallest exact margin 0.8247 at n=3, (x,y,z)=(2, 3, 3)
+PASS full enumeration (all w>=1, t>=0), n=3..3: 79 paw blow-ups other than H_n have sigma > T(n); smallest margin 0.8247 at n=3, (x,y,z,w,t)=(2, 3, 3, 1, 0)
+ALL PAW CHECKS PASS
+
+exit= 0
+=== wrong n2 minimizer ===
+156 graphs on 6 vertices
+  sigma in [0.000000, 0.000000]  K222=True edges=12 g6=EznW
+  sigma in [1.353191, 1.353191]  K222=False edges=9 g6=El{G
+  sigma in [1.434352, 1.434352]  K222=False edges=11 g6=E}^G
+  sigma in [1.527864, 1.527864]  K222=False edges=8 g6=El{?
+H_2 = K1 v (K1 u K_{2,2}) graph6: Esmo edges 9
+closest non-K222 graph is H_2 (isomorphic): False ; strict gap to 3rd: 0.08116082555358162
+
+exit= 0
+BOTH ORIGINAL REV6 DEFECTS REPRODUCED (not a proof pass).

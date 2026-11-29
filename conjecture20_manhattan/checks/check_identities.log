@@ -1,0 +1,8 @@
+PASS m = 3n^2 - Q
+PASS abc = n^3 - nQ + P
+PASS (t-d1)(t-d2)(t-d3) = t^3 - Q t - P
+PASS f(2n-u) = -9n^2u+6nu^2-u^3+4nQ-Qu-2P
+PASS lam*(lam^2 - 4(lam^2-m)) = lam*(4m-3lam^2)
+PASS (I) 4Q = 12nu - 3u^2 - D^2
+PASS (II) n(3D^2-3u^2-4Q)+8P-D^2u+u^3 = -4 f(2n-u)
+ALL IDENTITIES PASS

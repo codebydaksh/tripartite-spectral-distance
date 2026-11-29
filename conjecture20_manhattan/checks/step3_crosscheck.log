@@ -1,0 +1,20 @@
+PASS DIAGNOSTIC (float, not proof): paw identities J, G on 300 random real spectra, max relative residual 9.8e-11 < 1e-6
+PASS DIAGNOSTIC (float, not proof): tripartite identities (I),(II), max relative residual 1.5e-09 < 1e-6
+PASS mutation/control [V1 control: coverage override env STEP3_ENUM_NMAX=12 is refused]: rejected at the targeted check (rc=1)
+PASS mutation/control [V1 control: arguments '200 3' are refused]: rejected at the targeted check (rc=1)
+PASS mutation/control [V1 control: enumeration silently shortened to n<12 in the source -> coverage assertion fails]: rejected at the targeted check (rc=1)
+PASS mutation/control [V1 control: full enumeration shortened to n<=3 -> coverage assertion fails]: rejected at the targeted check (rc=1)
+PASS mutation/control [KC below sqrt(4/3)]: rejected at the targeted check (rc=1)
+PASS mutation/control [RHO below 2/sqrt(27)]: rejected at the targeted check (rc=1)
+PASS mutation/control [alpha too small]: rejected at the targeted check (rc=1)
+PASS mutation/control [engine target 14 instead of 16]: rejected at the targeted check (rc=1)
+PASS mutation/control [engine logic changed (12D^2 term dropped) -> total no longer the audited rational]: rejected at the targeted check (rc=1)
+PASS mutation/control [wrong n^4 coefficient]: rejected at the targeted check (rc=1)
+PASS mutation/control [w>=2 bound evaluated at n=3]: rejected at the targeted check (rc=1)
+PASS mutation/control [certified bounds lowered by 9/10 (true min margin 0.8247)]: rejected at the targeted check (rc=1)
+PASS mutation/control [V2 control: n=2 with H2 replaced by K_{2,2,2} (referee mutant)]: rejected at the targeted check (rc=1)
+PASS mutation/control [V2 control: n=2 with truncated atlas]: rejected at the targeted check (rc=1)
+PASS mutation/control [V2 control: n=2 with non-positive certified gap]: rejected at the targeted check (rc=1)
+PASS mutation/control [V2 control: n=2 with arguments is refused]: rejected at the targeted check (rc=1)
+CROSS-CHECKS OK
+rc=0

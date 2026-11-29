@@ -1,0 +1,118 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=0.80in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\p}[1]{(#1)_{+}}
+\title{A computer-assisted spectral rank bound and Problem 21\\[2pt]
+\large A short mathematical note for independent review}
+\author{codebydaksh\\ \small\url{https://github.com/codebydaksh}\\ \small Code and certificates: \url{https://github.com/codebydaksh/tripartite-spectral-distance}\thanks{Prepared with AI assistance (ChatGPT, OpenAI; Claude, Anthropic); the author takes responsibility for all claims. Not peer reviewed.}}
+\date{21 November 2026 (author attribution and repository link added 24 November 2026; mathematics unchanged) Distribution rev8.}
+\hypersetup{pdfauthor={codebydaksh},pdftitle={A computer-assisted spectral rank bound and Problem 21},pdfsubject={https://github.com/codebydaksh/tripartite-spectral-distance},pdfkeywords={arXiv:2610.18636, cospectrality, complete tripartite graph, spectral distance}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A problem of Jovanovi\'c, Sedlar and \v{S}krekovski asks whether squared spectral distance less than $2/3$ from $K_{n,n,n}$ forces adjacency rank at most five. We prove the stronger universal statement that every simple graph $G$ of order $N\ge6$ and adjacency rank at least six satisfies $\sum_{i=2}^{N-2}\lambda_i(G)^2\ge\beta$, where
+\[
+ \beta=8-\frac{\sqrt5}{2}-\frac{\sqrt{93+32\sqrt3}}{2}
+ =0.790463203194360821896\ldots .
+\]
+The constant is optimal for general simple graphs of every order. The argument combines a fixed exact finite certificate for six- and seven-vertex graphs, symmetric principal-minor descent, and interlacing. No statement about optimal distance among connected graphs is made.
+\end{abstract}
+
+\section{The local certificate}
+Let $\lambda_1(G)\ge\cdots\ge\lambda_N(G)$ denote the ordered adjacency eigenvalues of a finite simple graph $G$, and write $t_+=\max\{t,0\}$. For a nonsingular six-vertex graph $F$ with eigenvalues $\theta_1\ge\cdots\ge\theta_6$, define
+\[
+ B(F)=(\theta_2)_+^2+(\theta_3)_+^2+(-\theta_4)_+^2.
+\]
+
+\begin{lemma}[Exact six-vertex certificate]\label{lem:local}
+For every nonsingular six-vertex simple graph $F$,
+\[
+ B(F)\ge\beta=8-\frac{\sqrt5+\sqrt{93+32\sqrt3}}2>\frac34.
+\]
+The minimum is attained by $F_* = K_1\vee(P_4\cup K_1)$, with adjacency characteristic polynomial
+\[
+ p_*(x)=(x^2+x-1)(x^4-x^3-6x^2-x+1).
+\]
+\end{lemma}
+\begin{proof}[Finite exact certificate]
+There are $2^{15}=32768$ labelled simple graphs on six vertices. Exact integer characteristic-polynomial enumeration gives 151 distinct polynomials, 56 of which have nonzero constant coefficient (15,848 labelled nonsingular graphs in all). For each class, a representative adjacency matrix $A$ and three nonnegative rational thresholds $a,b,c$ are recorded in the accompanying \texttt{inertia\_certificates.csv}. Exact rational symmetric congruence determines the inertia of $A-aI$, $A-bI$ and $A+cI$. The verified inequalities
+\[
+ \#\{j:\theta_j\ge a\}\ge2,\qquad
+ \#\{j:\theta_j\ge b\}\ge3,\qquad
+ \#\{j:\theta_j\le-c\}\ge3
+\]
+(where the corresponding condition is omitted if a threshold is zero) imply $B(F)\ge a^2+b^2+c^2$. All 56 certified lower bounds exceed $3/4$. The unique minimizing \emph{spectrum} is the representative with edge mask 703, isomorphic to $F_*$. A second rational-inertia certificate proves
+\[
+ 0.79046320319 < B(F_*) < 0.79046320320
+\]
+and the upper endpoint is strictly smaller than the certified lower bound for every other nonsingular spectrum. The complete census, matrix-to-certificate correspondence and exact integer/rational checks are reproducible from the companion source archive. Thus $\beta=B(F_*)$ is the exact minimum; no floating-point test is used for the implication.
+
+For the closed form, the reciprocal quartic factor satisfies
+\[
+ \frac{x^4-x^3-6x^2-x+1}{x^2}=y^2-y-8,
+ \qquad y=x+x^{-1},
+ \quad y_{\pm}=\frac{1\pm\sqrt{33}}2.
+\]
+Together with the roots of $x^2+x-1$, this identifies $\theta_2=(\sqrt5-1)/2$, $\theta_3=(y_+-\sqrt{y_+^2-4})/2$, and $\theta_4=(y_-+\sqrt{y_-^2-4})/2$. The exact inertia check gives $\theta_3>0>\theta_4$. Expanding $\theta_2^2+\theta_3^2+\theta_4^2$ and using $y_\pm^2-4=y_\pm+4$ yields the displayed radical form for $\beta$.
+\end{proof}
+
+\section{A nonsingular induced subgraph on six vertices}
+\begin{lemma}[Principal-minor descent]\label{lem:desc}
+Every simple graph whose adjacency matrix has rank at least six contains an induced six-vertex subgraph with nonsingular adjacency matrix.
+\end{lemma}
+\begin{proof}
+For any real symmetric matrix $A$ of rank $r$, the coefficient of $x^{N-r}$ in $\det(xI-A)$ is, up to sign, the product of its $r$ nonzero eigenvalues and hence is nonzero. The principal-minor coefficient identity expresses this coefficient as a signed sum of its $r\times r$ principal minors, so one such minor is nonsingular.
+
+If $C$ is a nonsingular symmetric $m\times m$ matrix, $m\ge3$, it has a nonsingular principal submatrix of order $m-1$ or $m-2$. Indeed, if every $(m-1)$-order principal minor vanishes, Jacobi's complementary minor identity shows that the diagonal of $C^{-1}$ is zero. Some off-diagonal entry $b_{ij}$ of the nonzero symmetric matrix $C^{-1}$ is nonzero; the $2\times2$ principal determinant on $\{i,j\}$ equals $-b_{ij}^2\ne0$. Jacobi's identity then gives a nonsingular $(m-2)$-order complementary principal submatrix of $C$.
+
+Starting with the rank-$r$ principal submatrix and repeatedly applying this descent, one reaches order six or seven. Finally, \emph{every nonsingular seven-vertex adjacency matrix has a nonsingular six-vertex principal submatrix}: this fixed local fact is certified by exact integer determinants over all $2^{21}$ labelled seven-vertex simple graphs. Among the 243,216 graphs for which all seven six-vertex principal minors vanish, none has a nonzero seven-vertex determinant. The accompanying C++17 program reproduces the census using integer Bareiss elimination, with no graph atlas or floating-point computation. Therefore either descent outcome yields order six, completing the proof.
+\end{proof}
+
+\section{Universal rank bound and spectral-distance corollary}
+\begin{theorem}[Optimal universal middle-squared-spectrum bound]\label{thm:main}
+If $G$ is a simple graph on $N\ge6$ vertices and $\rk A(G)\ge6$, then
+\[
+ \boxed{\ \sum_{i=2}^{N-2}\lambda_i(G)^2\ge\beta>\frac34\ }.
+\]
+The constant $\beta$ is sharp for general simple graphs of every order $N\ge6$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:desc}, take an induced nonsingular six-vertex subgraph $F$. Cauchy's interlacing theorem gives
+\[
+ \lambda_2(G)\ge\theta_2(F),\qquad
+ \lambda_3(G)\ge\theta_3(F),\qquad
+ \lambda_{N-2}(G)\le\theta_4(F).
+\]
+Because $2,3,N-2$ are distinct indices in the middle window for $N\ge6$ and squares are nonnegative,
+\[
+ \sum_{i=2}^{N-2}\lambda_i(G)^2
+ \ge \lambda_2(G)^2+\lambda_3(G)^2+\lambda_{N-2}(G)^2
+ \ge B(F)\ge\beta.
+\]
+The last comparison uses positive/negative parts before squaring, so it does not assume that squaring is monotone on all of $\mathbb R$. For sharpness, $F_*$ has three strictly positive and three strictly negative eigenvalues, hence at $N=6$ its middle sum equals $B(F_*)=\beta$. For $N>6$, adjoining $N-6$ isolated vertices inserts zeros between $\theta_3$ and $\theta_4$, leaving the middle sum equal to $\beta$. No classification of all extremizers is claimed.
+\end{proof}
+
+\begin{corollary}[Problem 21 of \textup{[1]}]\label{cor:problem}
+For $n\ge3$ and any simple graph $H$ on $3n$ vertices,
+\[
+ \sigma^{(2)}(K_{n,n,n},H)<\beta \quad\Longrightarrow\quad \rk A(H)\le5.
+\]
+In particular, the original implication with $\sigma^{(2)}<2/3$ holds even without assuming $H$ connected.
+\end{corollary}
+\begin{proof}
+The spectrum of $K_{n,n,n}$ is $2n$, followed by $3n-3$ zeros and two copies of $-n$. Consequently its squared ordered-spectrum distance to $H$ is at least $\sum_{i=2}^{3n-2}\lambda_i(H)^2$. Apply Theorem~\ref{thm:main} contrapositively.
+\end{proof}
+
+\begin{remark}[Scope and verification]
+$F_*$ is connected at $N=6$. The sharpness witness with isolated vertices is disconnected for $N>6$, so neither connected extremality at larger orders nor the optimal full spectral-distance threshold for connected $3n$-vertex graphs is established. The proof settles the stated Problem 21 implication, not the original article's separate Conjecture 20. The finite certificates are computer-assisted and independently reproducible but not Lean kernel proofs or peer-reviewed results. The earlier principal-rank work of Barrett \emph{et al.}\ \textup{[2]} gives an alternative reduction, and its Section 5 uses finite computation for small orders.
+\end{remark}
+
+\vspace{0.25em}
+\noindent\textbf{References.}\quad \textup{[1]} I. M. Jovanovi\'c, J. Sedlar, and R. \v{S}krekovski, \emph{Disproving two conjectures on the cospectrality of complete tripartite graphs}, arXiv:2610.18636v2 (2026), Problem 21.\quad \textup{[2]} W. Barrett \emph{et al.}, \emph{The principal rank characteristic sequence over various fields}, Linear Algebra Appl. \textbf{459} (2014), 222--236.
+\end{document}

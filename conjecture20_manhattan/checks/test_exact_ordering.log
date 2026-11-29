@@ -1,0 +1,6 @@
+PASS double root 1/3 and simple root 1/3+1e-20 (different Yun factors, gap << width): 4 roots, each enclosure contains the right order statistic and order is consistent
+PASS triple root next to near-coincident simple roots on both factors: 6 roots, each enclosure contains the right order statistic and order is consistent
+PASS exact rational double root flanked at distance 1e-30: 4 roots, each enclosure contains the right order statistic and order is consistent
+PASS double root at 0 with symmetric near roots: 5 roots, each enclosure contains the right order statistic and order is consistent
+PASS paw-like spectrum with repeated -1: 4 roots, each enclosure contains the right order statistic and order is consistent
+ALL ORDERING TESTS PASS

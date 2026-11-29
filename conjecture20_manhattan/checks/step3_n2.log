@@ -1,0 +1,6 @@
+PASS H_2 = K1 v (K1 u K_{2,2}) has 6 vertices and 9 edges
+PASS atlas: 156 graphs on 6 vertices (expected 156)
+PASS exactly one K_{2,2,2} in the atlas; its certified distance lies in [0.0, 1.25e-12] (enclosure width only)
+PASS exactly one H_2 in the atlas
+PASS H_2 strictly nearest: upper bound 1.3531914478 < every other lower bound (min 1.4343522734); certified gap 0.081161 > 0
+N=2 CHECK PASS (optional result; n = 2 lies outside Conjecture 20)

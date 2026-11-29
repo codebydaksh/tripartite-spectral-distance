@@ -1,0 +1,5 @@
+finite counts incl Hn 5895545 excluding Hn 5895348 survivors excluding Hn 19000 min 0.8247360077777778 (3, 2, 3, 3, 1) seconds 0.9895262718200684
+n3 all 79 min 0.8247360077777778 (3, 2, 3, 3, 1)
+INDEPENDENT FINITE PAW CERTIFICATION PASSED
+All small paw configurations certified (no density filter): {3: 79, 4: 294, 5: 783, 6: 1715, 7: 3299, 8: 5785} total 11955
+Global minimum certified margin among this check and previous survivors: 742262407/900000000 0.8247360077777778 (3, 2, 3, 3, 1)

@@ -1,0 +1,2 @@
+tested 3150 exact extreme configurations; smallest slack Pi/n^4 - (83.7D - 36.9) = 50.8450 at n=1000, (p,q)=(0,-1), theta=0.37, D=2
+IC4: no counterexample to the tail inequality at the domain extremes

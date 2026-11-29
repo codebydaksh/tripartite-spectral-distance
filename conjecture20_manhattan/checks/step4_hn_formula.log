@@ -1,0 +1,7 @@
+PASS remainder q(-n) = 0
+PASS q = (t+n) c(t)
+PASS c(-n) = [(1, Fraction(-2, 1))]; with n=3+k all coefficients have sign -  => c(-n) < 0 for all n>=3
+PASS c(0) = [(2, Fraction(1, 1)), (1, Fraction(-1, 1))]; with n=3+k all coefficients have sign +  => c(0) > 0 for all n>=3
+so c has a root r in (-n,0); c also has the two positive roots l1>l2>0 (q has inertia (2,.,2)), hence nu1 = r >= -n = nu2.
+sigma = |l1-2n| + l2 + |r+n| + 0 = (2n-l1) + l2 + (r+n) = 2(2n-l1)   [trace: l1+l2+r-n=0; l1<=2n by Turan]
+ALL PASS

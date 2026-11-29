@@ -1,0 +1,4 @@
+(iv-a) exact inertias: K4 (.,.,3), bowtie (.,.,3), K3/paw/2K2 (.,.,2), K2 (.,.,1): OK
+(iv-b) all cographs up to 10 vertices enumerated (counts [2, 4, 10, 24, 66, 180, 522, 1532, 4624]); reduced ones with n_- <= 2: exactly K2, K3, paw, 2K2
+STEP 2 REDUCTION PASSED: Manhattan competitors are K_{a,b,c} u tK1 or paw blow-ups u tK1
+exit=0

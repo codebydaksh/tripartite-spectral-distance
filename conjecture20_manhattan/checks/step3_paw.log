@@ -1,0 +1,29 @@
+PASS m = 3n^2 - n - Q + 2c - 1  (w=1, x=n+a, y=n+b, z=n-1+c, a+b+c=0)
+PASS R = xyz = n^3 - n^2 - nQ + nc + P - c^2 + Q
+PASS Q = c^2 - ab
+PASS G = phi - 6n^3 J has degree 4 in n
+PASS n^4 coefficient of G = 16Q - 12D^2 - 12s + 69s^2
+PASS J = -6n^2 s + Jrest with no n^2 s term in Jrest
+PASS 8R = S((l1-l2)^2 - D^2) with 2R = e3
+PASS 4 e4 = l1 l2 (S^2 - D^2)
+PASS paw quotient charpoly (3, 4, 2, 1) = t^4 - m t^2 - 2xyz t + xyzw
+PASS paw quotient charpoly (5, 5, 4, 1) = t^4 - m t^2 - 2xyz t + xyzw
+PASS paw quotient charpoly (2, 7, 3, 3) = t^4 - m t^2 - 2xyz t + xyzw
+PASS paw quotient charpoly (6, 4, 5, 2) = t^4 - m t^2 - 2xyz t + xyzw
+PASS t>=1 (any K4-free G): sigma >= 4/3 > 11/9 >= T(n)
+PASS w>=2 impossible for n>=4: T(2n-T)/(2n-3T) = 287/162 < 2 at n=4 (decreasing in n)
+PASS KC^2 >= 4/3 and RHO^2 >= 4/27
+PASS engine: 76 bounded terms (expected 76)
+PASS engine: every term has non-positive n-exponent after maximisation over 1 <= Q <= 0.7n
+PASS engine total equals the audited exact rational (14.946479791952)
+PASS w=1,t=0, n>=200: RHS/Q <= 14.946480 < 16  => Q < 1 => Q = 0 => G = H_n
+PASS int64 safety: 48*m*n^2 and (12n^2-3n-2)^2 < 2^63 for n < 200 (m <= 3n^2)
+PASS coverage w=1,t=0: n = 3..199, 5895545 triples (expected 5895545; = sum floor((3n-2)^2/4))
+PASS coverage: 197 H_n triples (one per n), 5895348 non-H_n competitors (expected 5895348)
+PASS coverage: 5876348 rejected by the exact density test (sigma > T), 19000 root-certified (expected 19000); sum = non-H_n total
+PASS all 19000 root-certified competitors have sigma >= T(n); smallest certified lower-bound margin 0.824736 > 0.8247 (at n=3, paw(2, 3, 3, 1); a certified lower bound among root-certified cases, not an exact value)
+PASS full enumeration n=3..8: 11955 non-H_n paw blow-ups (expected 11955), 44 root-certified, all sigma >= T(n); smallest certified margin 0.824736
+COVERAGE COMPLETE: paw family; analytic n>=200; enumerated w=1,t=0 n=3..199 (5895545 triples incl. 197 H_n; 19000 root-certified); all w,t n=3..8 (11955 non-H_n)
+ALL PAW CHECKS PASS
+rc=0 seconds=486
+rc=0 seconds=487

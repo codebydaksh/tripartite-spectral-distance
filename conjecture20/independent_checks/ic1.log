@@ -1,0 +1,5 @@
+reduced rank-4 graphs in the atlas by order: {4: 4, 5: 3, 6: 2}
+ATLAS LIST == EXACT-ENUMERATION LIST (9 graphs, orders <= 6, none of order 7)
+all 166 atlas graphs (order <= 7) of rank 4 have twin-quotient in the list
+blow-up rank / quotient round-trip verified on random weights with isolated vertices
+IC1 PASSED

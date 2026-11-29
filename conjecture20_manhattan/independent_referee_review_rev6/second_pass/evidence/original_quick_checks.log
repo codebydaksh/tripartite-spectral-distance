@@ -1,0 +1,55 @@
+=== step4_hn_formula.py
+PASS remainder q(-n) = 0
+PASS q = (t+n) c(t)
+PASS c(-n) = [(1, Fraction(-2, 1))]; with n=3+k all coefficients have sign -  => c(-n) < 0 for all n>=3
+PASS c(0) = [(2, Fraction(1, 1)), (1, Fraction(-1, 1))]; with n=3+k all coefficients have sign +  => c(0) > 0 for all n>=3
+so c has a root r in (-n,0); c also has the two positive roots l1>l2>0 (q has inertia (2,.,2)), hence nu1 = r >= -n = nu2.
+sigma = |l1-2n| + l2 + |r+n| + 0 = (2n-l1) + l2 + (r+n) = 2(2n-l1)   [trace: l1+l2+r-n=0; l1<=2n by Turan]
+ALL PASS
+exit=0
+=== step1_cograph_reduction.py
+(b) theta2(P4) in (0.618033988750, 0.618033988750];  2*theta2 = sqrt5-1 > 11/9: OK
+(c) n^3*c(2n-1/2-1/(3n)) = ['-1/27', '-1/6', '-1/36', '17/24', '-1/4']  < 0 for all n >= 3: OK
+    => lambda1(H_n) > 2n - 1/2 - 1/(3n), sigma1(H_n) < 1 + 2/(3n) <= 11/9 < sqrt5 - 1
+STEP 1 PASSED: any H with sigma1(H) <= sigma1(H_n) is P4-free (a cograph), for every n >= 3
+exit=0
+=== check_identities.py
+PASS m = 3n^2 - Q
+PASS abc = n^3 - nQ + P
+PASS (t-d1)(t-d2)(t-d3) = t^3 - Q t - P
+PASS f(2n-u) = -9n^2u+6nu^2-u^3+4nQ-Qu-2P
+PASS lam*(lam^2 - 4(lam^2-m)) = lam*(4m-3lam^2)
+PASS (I) 4Q = 12nu - 3u^2 - D^2
+PASS (II) n(3D^2-3u^2-4Q)+8P-D^2u+u^3 = -4 f(2n-u)
+ALL IDENTITIES PASS
+exit=0
+=== paw_identities.py
+PASS S*(l1-l2)^2 = S(2M - S^2) + 4R
+PASS S*(v1-v2)^2 = S(2M - S^2) - 4R
+PASS phi(S) = S^2(S^2-M)^2 - 4 Rw S^2 - 4R^2 = 0 at S=l1+l2
+ALL PASS
+PASS paw quotient charpoly (3, 4, 2, 1): t^4 - m t^2 - 2xyz t + xyzw
+PASS paw quotient charpoly (5, 5, 4, 1): t^4 - m t^2 - 2xyz t + xyzw
+PASS paw quotient charpoly (2, 7, 3, 3): t^4 - m t^2 - 2xyz t + xyzw
+PASS paw quotient charpoly (6, 4, 5, 2): t^4 - m t^2 - 2xyz t + xyzw
+exit=0
+=== check_manuscript_formulas.py
+PASS eq (J): J=0  <=>  6n^2 s = (2n-s)D^2+6ns^2-2ns+4n-4nc-2Qs-2s+4cs-s^3+4P-4c^2+4Q
+PASS q(t) = (t+n) c(t) for H_n
+PASS c(-n) = -2n and c(0) = n^2-n and c(1/2) = 5/8-3n/4 (n=3..50)
+PASS n^3 c(2n-1/2-1/(3n)) = -n^4/4+17n^3/24-n^2/36-n/6-1/27 (n=3..50, degree-4 identity => holds identically)
+PASS -n^4/4+17n^3/24-n^2/36-n/6-1/27 at n=3+j has coefficients ['-413/216', '-197/24', '-515/72', '-55/24', '-1/4'] all < 0
+ALL PASS
+exit=0
+=== step3_hn_check.py
+PASS sigma(H_n) < 1+2/(3n) for n=3..199 (exact upper bounds); smallest gap 4.142e-04 at n=199
+exit=0
+=== step3_n2.py
+156 graphs on 6 vertices
+  sigma in [0.000000, 0.000000]  K222=True edges=12 g6=EznW
+  sigma in [1.353191, 1.353191]  K222=False edges=9 g6=El{G
+  sigma in [1.434352, 1.434352]  K222=False edges=11 g6=E}^G
+  sigma in [1.527864, 1.527864]  K222=False edges=8 g6=El{?
+H_2 = K1 v (K1 u K_{2,2}) graph6: Esmo edges 9
+closest non-K222 graph is H_2 (isomorphic): True ; strict gap to 3rd: 0.08116082555358162
+exit=0

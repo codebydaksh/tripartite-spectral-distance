@@ -1,0 +1,7 @@
+per-n survivor counts identical to direct enumeration for all 1481 values of n; total 5403046
+second-method (inertia) certificates: 2054 paw members re-certified sigma >= 3/5
+IC6 PASSED
+
+real	2m3.943s
+user	2m3.084s
+sys	0m0.028s

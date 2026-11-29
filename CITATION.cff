@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this archive, please cite it as below. Not peer reviewed."
+title: "Problem 21 and Conjecture 20 (Manhattan and Euclidean cases) of arXiv:2610.18636: computer-assisted proofs and verification archive"
+version: "rev8"
+authors:
+  - family-names: "codebydaksh"
+    website: "https://github.com/codebydaksh"
+repository-code: "https://github.com/codebydaksh/tripartite-spectral-distance"
+url: "https://github.com/codebydaksh/tripartite-spectral-distance"
+license:
+  - MIT
+  - CC-BY-4.0

@@ -1,0 +1,8 @@
+156 graphs on 6 vertices
+  sigma in [0.000000, 0.000000]  K222=True edges=12 g6=EznW
+  sigma in [1.353191, 1.353191]  K222=False edges=9 g6=El{G
+  sigma in [1.434352, 1.434352]  K222=False edges=11 g6=E}^G
+  sigma in [1.527864, 1.527864]  K222=False edges=8 g6=El{?
+H_2 = K1 v (K1 u K_{2,2}) graph6: Esmo edges 9
+closest non-K222 graph is H_2 (isomorphic): False ; strict gap to 3rd: 0.08116082555358162
+exit=0

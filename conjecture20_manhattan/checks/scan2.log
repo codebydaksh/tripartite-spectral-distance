@@ -1,0 +1,3 @@
+25 sH=1.023628 TRI min margin 0.14913 at (np.int64(24), np.int64(25), np.int64(26)) PAW min margin 1.07212 at (np.int64(25), np.int64(25), np.int64(23), np.int64(2))
+40 sH=1.014698 TRI min margin 0.15122 at (np.int64(39), np.int64(40), np.int64(41)) PAW min margin 1.04456 at (np.int64(40), np.int64(40), np.int64(38), np.int64(2))
+60 sH=1.009773 TRI min margin 0.15238 at (np.int64(59), np.int64(60), np.int64(61)) PAW min margin 1.02952 at (np.int64(60), np.int64(60), np.int64(58), np.int64(2))

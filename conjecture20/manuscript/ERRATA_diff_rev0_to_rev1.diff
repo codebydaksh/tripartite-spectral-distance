@@ -1,0 +1,36 @@
+11c11
+< \date{Release candidate, 23 November 2026}
+---
+> \date{Revision 1, 23 November 2026 (corrects Lemmas 2.3, 2.4, 4.1 statements)}
+31c31
+< Since $\spec K_{n,n,n}=\{2n,0^{(3n-3)},(-n)^{(2)}\}$,
+---
+> Throughout, every graph $G$ to which $\sigma$ is applied has exactly $N=3n$ vertices, isolated vertices included. Since $\spec K_{n,n,n}=\{2n,0^{(3n-3)},(-n)^{(2)}\}$,
+43c43
+< \begin{lemma}\label{L:bip} If $G$ is bipartite then $\sigma(G)\ge n^2/2$.\end{lemma}
+---
+> \begin{lemma}\label{L:bip} If $G$ is a bipartite graph on $3n$ vertices then $\sigma(G)\ge n^2/2$.\end{lemma}
+47c47
+< Let $\omega(G)\le p$ and $\sigma(G)<3/5$. Then $\lambda_1>2n-\sqrt{3/5}$ and $m(G)>\frac{p}{2(p-1)}(2n-c)^2$ for every $c\ge\sqrt{3/5}$; in particular for $p=3$, $m(G)>3n^2-2.3238\,n+0.45$.
+---
+> Let $G$ be a graph on $3n$ vertices with $\omega(G)\le p$ ($p\ge2$) and $\sigma(G)<3/5$. Then $\lambda_1>2n-\sqrt{3/5}$ and $m(G)>\frac{p}{2(p-1)}(2n-c)^2$ for every $c$ with $\sqrt{3/5}\le c\le2n$; in particular for $p=3$, $m(G)>3n^2-2.3238\,n+0.45$.
+49c49
+< \begin{proof} By \eqref{sig}, $(\lambda_1-2n)^2<3/5$. Nikiforov \cite{Nik} proved that a $K_{p+1}$-free graph satisfies $\lambda_1^2\le2(1-1/p)m$ (no connectivity assumption). Hence $m\ge\frac{p}{2(p-1)}\lambda_1^2>\frac{p}{2(p-1)}(2n-\sqrt{3/5})^2$. With $c=0.7746$ and $p=3$: $\tfrac34(2n-0.7746)^2=3n^2-2.3238n+0.450003\ldots$\end{proof}
+---
+> \begin{proof} By \eqref{sig}, $(\lambda_1-2n)^2<3/5$. Nikiforov \cite{Nik} proved that a $K_{p+1}$-free graph satisfies $\lambda_1^2\le2(1-1/p)m$ (no connectivity assumption). Hence $m\ge\frac{p}{2(p-1)}\lambda_1^2>\frac{p}{2(p-1)}(2n-\sqrt{3/5})^2\ge\frac{p}{2(p-1)}(2n-c)^2$, the last step because $0\le2n-c\le2n-\sqrt{3/5}$. (The restriction $c\le2n$ is necessary: for $G=H_3$, $m=23$ but $\tfrac34(6-100)^2=6627$.) With $c=0.7746$ and $p=3$: $\tfrac34(2n-0.7746)^2=3n^2-2.3238n+0.450003\ldots$\end{proof}
+52c52
+< Let $G$ be a blow-up (below) of a graph with exactly one triangle such that deleting any one triangle vertex leaves a bipartite graph, $|V(G)|\le3n$, and suppose a triangle class has $c$ vertices. Then $m\le3nc+\tfrac94n^2$. If moreover $\sigma(G)<3/5$, then $c\le2$ forces $n\le11$ and $c\le4$ forces $n\le19$.
+---
+> Let $G=R(w)\cup tK_1$ (blow-up, defined below; $t\ge0$) be a graph on exactly $3n$ vertices, where $R$ has exactly one triangle and deleting any one triangle vertex of $R$ leaves a bipartite graph, and suppose a triangle class has $c$ vertices. Then $m\le3nc+\tfrac94n^2$. If moreover $\sigma(G)<3/5$, then $c\le2$ forces $n\le11$ and $c\le4$ forces $n\le19$.
+54c54
+< \begin{proof} At most $c(3n-c)\le3nc$ edges meet the class; the rest is bipartite on fewer than $3n$ vertices. Combining with Lemma~\ref{L:dens}: $0.75n^2-(2.3238+3c)n+0.45\le0$, which fails for $n\ge12$ ($c=2$) and $n\ge20$ ($c=4$) [exact computation; both thresholds are sharp].\end{proof}
+---
+> \begin{proof} At most $c(3n-c)\le3nc$ edges meet the class; the rest, isolated vertices included, is bipartite on at most $3n$ vertices. Combining with Lemma~\ref{L:dens} (with $p=3$, $c=0.7746\le2n$): $0.75n^2-(2.3238+3c)n+0.45\le0$, which fails for $n\ge12$ ($c=2$) and $n\ge20$ ($c=4$) [exact computation; both thresholds are sharp].\end{proof}
+88c88
+< \begin{lemma}[$K_4$]\label{L:K4} Every $K_{w_1,w_2,w_3,w_4}\cup tK_1$ has $\sigma\ge1$.\end{lemma}
+---
+> \begin{lemma}[$K_4$]\label{L:K4} Every graph $K_{w_1,w_2,w_3,w_4}\cup tK_1$ on $3n$ vertices has $\sigma\ge1$.\end{lemma}
+125c125
+< \noindent\emph{Method.} By Lemma~\ref{L:dens} it suffices to treat $m>\tfrac34(2n-0.7746)^2$. The identity $(p-1)^2+q^2+r^2=2(3n^2-n-m)+2$ confines these to an explicit box; all $5{,}403{,}046$ members are certified by two exact evaluations: $q(r_{hi})<0$ for $r_{hi}=\tfrac12-\eta_1\in(0,\tfrac12)$, and $q(L)>0$ for $L=(2m+6n^2-2nr_{hi}-\tfrac35)/(6n)>r_{hi}$; by Lemma~\ref{L:roots}, $\sigma>2m+6n^2-6nL-2nr_{hi}=\tfrac35$. Coverage was confirmed by a direct enumeration of all $(x,y,z)$ (identical counts for each $n$).
+---
+> \noindent\emph{Method.} By Lemma~\ref{L:dens} (with $c=0.7746\le2n$) it suffices to treat $m>\tfrac34(2n-0.7746)^2$. The identity $(p-1)^2+q^2+r^2=2(3n^2-n-m)+2$ confines these to an explicit box; all $5{,}403{,}046$ members are certified by two exact evaluations: $q(r_{hi})<0$ for $r_{hi}=\tfrac12-\eta_1\in(0,\tfrac12)$, and $q(L)>0$ for $L=(2m+6n^2-2nr_{hi}-\tfrac35)/(6n)>r_{hi}$; by Lemma~\ref{L:roots}, $\sigma>2m+6n^2-6nL-2nr_{hi}=\tfrac35$. Coverage was confirmed by a direct enumeration of all $(x,y,z)$ (identical counts for each $n$).

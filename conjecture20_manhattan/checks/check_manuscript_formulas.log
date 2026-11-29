@@ -1,0 +1,13 @@
+PASS eq (J): J=0  <=>  6n^2 s = (2n-s)D^2+6ns^2-2ns+4n-4nc-2Qs-2s+4cs-s^3+4P-4c^2+4Q
+PASS q(t) = (t+n) c(t) for H_n
+PASS c(-n) = -2n and c(0) = n^2-n and c(1/2) = 5/8-3n/4 (n=3..50)
+PASS n^3 c(2n-1/2-1/(3n)) = -n^4/4+17n^3/24-n^2/36-n/6-1/27 (n=3..50, degree-4 identity => holds identically)
+PASS -n^4/4+17n^3/24-n^2/36-n/6-1/27 at n=3+j has coefficients ['-413/216', '-197/24', '-515/72', '-55/24', '-1/4'] all < 0
+PASS c(2n-1/2) = (14n-5)/8 for n=3..60 (cubic in n, so identically) and > 0
+PASS (II) factorisation: n(3D^2-3u^2-4Q)+8P-D^2u+u^3+4f(2n-u) = (3n-u)(D^2+4Q-12nu+3u^2), D independent
+PASS phi(X) = prod_{r=l2,v1,v2} (X^2-(l1+r)^2)  (Lemma 7(c))
+PASS charpoly(K1 v 2K2) = (x+1)^2 (x-1)(x^2-x-4)
+PASS paw adjacency: det = +1 (constant term of charpoly) and trace 0
+PASS Q/n <= (K+sqrt(K^2+n/2))^2/n = 0.62958 < 0.63 at n=200
+PASS w-bound at n=4 equals 287/162 < 2
+ALL PASS

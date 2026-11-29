@@ -1,0 +1,15 @@
+domain size from stars-and-bars: 259691728
+   K4      k=4  sum_n C(3n,k) = 1665354
+   paw     k=4  sum_n C(3n,k) = 1665354
+   bull    k=5  sum_n C(3n,k) = 14972070
+   house   k=5  sum_n C(3n,k) = 14972070
+   6v1tri  k=6  sum_n C(3n,k) = 113208440
+   prism   k=6  sum_n C(3n,k) = 113208440
+non-K4 survivors: independent = 1670  reference = 1670
+SURVIVOR SETS IDENTICAL (no omissions, no extras, no duplicates)
+inertia certificates: 1670 records (1653 certified >= 3/5, 17 are H_n); sha256 417e96a5fe0db93a30dbee305ec32f1a052b03496de7b9cb824ddd595d4739a1
+IC2 PASSED
+
+real	1m1.948s
+user	1m1.418s
+sys	0m0.100s

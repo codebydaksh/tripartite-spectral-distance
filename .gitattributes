@@ -1,0 +1,6 @@
+# Author: codebydaksh (https://github.com/codebydaksh)
+# Repository: https://github.com/codebydaksh/tripartite-spectral-distance
+# Store every file byte-for-byte. hashes/RELEASE_SHA256SUMS.txt pins exact bytes
+# (some certificate CSVs use CRLF line endings); any end-of-line conversion by git
+# would make VERIFY.sh fail.
+* -text
